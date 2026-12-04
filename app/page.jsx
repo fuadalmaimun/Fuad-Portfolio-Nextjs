@@ -48,7 +48,7 @@ export default function Page() {
         <Hero />
         <About />
         <SkillsSection />
-        <Projects />
+        <Projects limit={3} showAllProjectsButton />
         <Education />
         <Contact />
       </main>

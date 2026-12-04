@@ -1,13 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { projectsData } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectDetailsModal from "./ProjectDetailsModal";
 import { sortProjectsByDisplayOrder } from "@/lib/project-sorting";
 
-export const Projects = ({ initialProjects = null }) => {
+export const Projects = ({
+  initialProjects = null,
+  limit = null,
+  showAllProjectsButton = false,
+}) => {
   const [projectsList, setProjectsList] = useState(() => sortProjectsByDisplayOrder(initialProjects || projectsData));
   const [isVisible, setIsVisible] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -49,6 +54,8 @@ export const Projects = ({ initialProjects = null }) => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
+
+  const visibleProjects = limit ? projectsList.slice(0, limit) : projectsList;
 
   return (
     <section
@@ -93,7 +100,7 @@ export const Projects = ({ initialProjects = null }) => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {projectsList.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.id || index}
               project={project}
@@ -102,6 +109,26 @@ export const Projects = ({ initialProjects = null }) => {
             />
           ))}
         </div>
+
+        {/* See All Projects CTA */}
+        {showAllProjectsButton && (
+          <div
+            className={`mt-16 flex justify-center transition-all duration-700 ease-out delay-200 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-purple-600/40 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+            >
+              See All Projects
+              <ArrowRight
+                size={17}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        )}
 
         {/* Bottom CTA to GitHub */}
         <div
