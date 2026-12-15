@@ -4,10 +4,53 @@ import React, { useEffect, useState } from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SITE, SOCIALS } from "../data/site";
-import { PORTRAIT_SRC, ROCK_SRC, TREE_SRC } from "../data/hero-assets";
+import { CLOUD_SRC, PLANET_SRC, PORTRAIT_SRC, ROCK_SRC, TREE_SRC } from "../data/hero-assets";
+
+const ROLES = [
+  "Full Stack Engineer",
+  "Web Developer",
+  "MERN Stack Developer",
+  "React & Next.js Developer",
+];
 
 const Hero = ({ initialProfile = null }) => {
   const [profile, setProfile] = useState(initialProfile);
+  const [roleText, setRoleText] = useState(ROLES[0]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined; // static first role already rendered
+    }
+    let cancelled = false;
+    let timer;
+    const sleep = (ms) =>
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, ms);
+      });
+    (async () => {
+      let index = 0;
+      await sleep(2200);
+      while (!cancelled) {
+        const current = ROLES[index];
+        for (let i = current.length - 1; i >= 0 && !cancelled; i--) {
+          setRoleText(current.slice(0, i));
+          await sleep(28);
+        }
+        await sleep(320);
+        index = (index + 1) % ROLES.length;
+        const next = ROLES[index];
+        for (let i = 1; i <= next.length && !cancelled; i++) {
+          setRoleText(next.slice(0, i));
+          await sleep(62);
+        }
+        await sleep(2100);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (!initialProfile) {
@@ -40,7 +83,7 @@ const Hero = ({ initialProfile = null }) => {
         {/* Copy */}
         <div className="relative z-20 flex flex-col justify-center pb-4 pt-2 lg:pb-28 lg:pt-16">
           <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm text-zinc-200 backdrop-blur">
-            <span aria-hidden="true">👋</span> Hello, I&apos;m
+            Hello, I&apos;m
           </p>
 
           <h1 className="rise rise-1 font-display mt-5 text-[17vw] font-extrabold leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-[92px] xl:text-[108px]">
@@ -50,9 +93,13 @@ const Hero = ({ initialProfile = null }) => {
             </span>
           </h1>
 
-          <p className="rise rise-2 font-display mt-4 text-2xl font-semibold text-zinc-100 sm:text-[32px]">
-            Full Stack Developer{" "}
-            <span className="text-[#2ee66b]" aria-hidden="true">—</span>
+          <p
+            className="rise rise-2 font-display mt-4 flex h-[1.35em] items-center whitespace-nowrap text-[21px] font-semibold text-zinc-100 sm:text-[32px]"
+            aria-label={`Full Stack Engineer, Web Developer, MERN Stack Developer, React and Next.js Developer`}
+          >
+            <span aria-hidden="true">{roleText}</span>
+            <span className="hero-cursor ml-1 inline-block h-[0.9em] w-[3px] shrink-0 rounded bg-[#2ee66b] motion-reduce:animate-none" aria-hidden="true" />
+            <span className="ml-2 text-[#2ee66b]" aria-hidden="true">—</span>
           </p>
 
           <p className="rise rise-2 mt-4 max-w-[520px] text-[15px] leading-7 text-zinc-300 sm:text-base">
@@ -88,22 +135,27 @@ const Hero = ({ initialProfile = null }) => {
         {/* Portrait scene */}
         <div className="relative z-10 mx-auto w-full max-w-[620px] lg:max-w-none">
           <div className="relative h-[480px] sm:h-[560px] lg:h-full lg:min-h-[100svh]">
-            <div
-              className="moon absolute right-[-12%] top-[-4%] aspect-square w-[88%] max-w-[620px] lg:right-[-6%] lg:top-[2%] lg:w-[112%]"
+            <img
+              src={PLANET_SRC}
+              alt=""
               aria-hidden="true"
+              width={900}
+              height={900}
+              fetchPriority="high"
+              className="planet-img pointer-events-none absolute right-[-16%] top-[-5%] w-[104%] max-w-none sm:right-[-10%] lg:right-[-14%] lg:top-[-7%] lg:w-[122%]"
             />
             <div
-              className="pointer-events-none absolute right-[6%] top-[38%] h-64 w-64 rounded-full bg-[#2ee66b]/20 blur-[90px]"
+              className="pointer-events-none absolute right-[2%] top-[34%] h-80 w-80 rounded-full bg-[#2ee66b]/25 blur-[100px]"
               aria-hidden="true"
             />
             {/* orbit arc */}
             <svg
-              className="pointer-events-none absolute right-[2%] top-[16%] h-[62%] w-[92%] text-emerald-300/50"
+              className="orbit-arc pointer-events-none absolute right-[-2%] top-[13%] h-[68%] w-[100%] text-emerald-200/70"
               viewBox="0 0 400 400"
               fill="none"
               aria-hidden="true"
             >
-              <ellipse cx="200" cy="200" rx="196" ry="150" transform="rotate(-24 200 200)" stroke="currentColor" strokeWidth="1.4" />
+              <ellipse cx="200" cy="200" rx="196" ry="150" transform="rotate(-24 200 200)" stroke="currentColor" strokeWidth="1.8" />
             </svg>
 
             <p className="font-hand absolute right-1 top-[24%] max-w-[46vw] z-20 -rotate-6 text-[26px] leading-tight text-zinc-100 sm:right-4 sm:text-[32px] lg:top-[27%]">
@@ -113,8 +165,14 @@ const Hero = ({ initialProfile = null }) => {
             </p>
 
             {/* clouds */}
-            <div className="pointer-events-none absolute bottom-[13%] left-[-6%] h-28 w-72 rounded-full bg-zinc-400/14 blur-2xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute bottom-[17%] left-[8%] h-20 w-52 rounded-full bg-zinc-300/10 blur-xl" aria-hidden="true" />
+            <img
+              src={CLOUD_SRC}
+              alt=""
+              aria-hidden="true"
+              width={760}
+              height={330}
+              className="pointer-events-none absolute bottom-[8%] left-[-14%] z-[5] w-[86%] max-w-none opacity-95 lg:left-[-18%] lg:w-[92%]"
+            />
 
             <img
               src={PORTRAIT_SRC}
