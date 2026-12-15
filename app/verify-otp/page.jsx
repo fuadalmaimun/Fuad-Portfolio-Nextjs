@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight, Loader2, Mail, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, ClipboardPaste, Copy, Loader2, Mail, ShieldCheck } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 export default function VerifyOtpPage() {
@@ -12,6 +12,8 @@ export default function VerifyOtpPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [pasteError, setPasteError] = useState("");
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/sign-in?redirect=/dashboard/admin");
@@ -52,6 +54,27 @@ export default function VerifyOtpPage() {
     }
   }
 
+  async function pasteCode() {
+    setPasteError("");
+    try {
+      const text = await navigator.clipboard.readText();
+      const digits = (text.match(/\d{6}/) || [""])[0];
+      if (digits) setCode(digits);
+      else setPasteError("Clipboard e 6-digit code pawa jay nai. Email theke code ta copy kore abar try koro.");
+    } catch {
+      setPasteError("Clipboard pora jay nai. Code er box e long-press / Ctrl+V diye paste koro.");
+    }
+  }
+
+  async function copyCode() {
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  }
+
   async function resend() {
     setError("");
     try {
@@ -78,6 +101,15 @@ export default function VerifyOtpPage() {
           <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080B09] p-4 text-sm text-gray-300"><Mail size={18} className="text-emerald-500 shrink-0" /><span>Code expires in 5 minutes.</span></div>
           <form onSubmit={submit} className="mt-6 space-y-5">
             <label className="block text-sm font-medium text-gray-300" htmlFor="otp-code">Verification code</label>
+            <div className="flex gap-2">
+              <button type="button" onClick={pasteCode} className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 text-sm font-bold text-black transition hover:bg-emerald-400">
+                <ClipboardPaste size={17} /> Ek click e OTP paste koro
+              </button>
+              <button type="button" onClick={copyCode} disabled={!code} title="Copy code" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#080B09] text-gray-300 transition hover:border-emerald-500/50 hover:text-white disabled:opacity-40">
+                {copied ? <Check size={17} className="text-emerald-400" /> : <Copy size={17} />}
+              </button>
+            </div>
+            {pasteError && <div role="alert" className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-sm text-amber-300">{pasteError}</div>}
             <input id="otp-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} placeholder="000000" className="h-14 w-full rounded-xl border border-white/10 bg-[#080B09] px-4 text-center text-2xl tracking-[0.5em] text-white outline-none placeholder:text-gray-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10" />
             {error && <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400"><AlertCircle size={17} className="shrink-0" />{error}</div>}
             <button type="submit" disabled={loading || code.length !== 6} className="w-full h-14 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm transition-all disabled:opacity-60">{loading ? <><Loader2 size={18} className="animate-spin" />Verifying...</> : <>Verify and continue<ArrowRight size={18} /></>}</button>

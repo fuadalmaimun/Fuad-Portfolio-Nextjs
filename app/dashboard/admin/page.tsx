@@ -28,17 +28,23 @@ import {
   Star,
   Mail,
   CheckCircle2,
+  Home,
+  CalendarDays,
+  Zap,
+  Rocket,
+  FolderOpen,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import { sortProjectsByDisplayOrder } from "@/lib/project-sorting";
 import { SHOWCASE_SKILLS } from "@/data/showcase-skills";
+import { ADMIN_PORTRAIT_SRC } from "@/data/admin-assets";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
   const { data: session, isPending: sessionLoading } = authClient.useSession();
 
-  const [activeTab, setActiveTab] = useState("projects");
+  const [activeTab, setActiveTab] = useState("dashboard");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
@@ -547,7 +553,7 @@ export default function AdminDashboardPage() {
 
           <span className="hidden items-center gap-2 sm:flex">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/profile.png" alt="Admin" className="h-8 w-8 rounded-full border border-emerald-400/50 object-cover" />
+            <img src={ADMIN_PORTRAIT_SRC} alt="Admin" className="h-8 w-8 rounded-full border border-emerald-400/50 object-cover" />
             <span className="text-xs font-semibold text-emerald-100">Admin</span>
           </span>
           <button
@@ -591,7 +597,8 @@ export default function AdminDashboardPage() {
             <div className="mx-auto mt-4 h-px w-4/5 bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
           </div>
           {[
-            { id: "profile", label: "Hero Profile", icon: User },
+            { id: "dashboard", label: "Dashboard", icon: Home },
+            { id: "profile", label: "Profile", icon: User },
             { id: "about", label: "About Section", icon: Info },
             { id: "projects", label: "Projects", icon: Briefcase, count: projects.length },
             { id: "skills", label: "Skills", icon: Wrench, count: skills.length },
@@ -600,7 +607,7 @@ export default function AdminDashboardPage() {
             { id: "services", label: "Services", icon: Layers, count: services.length },
             { id: "testimonials", label: "Testimonials", icon: Star, count: testimonials.length },
             { id: "messages", label: "Messages", icon: MessageSquare, badge: unreadMessagesCount },
-            { id: "settings", label: "Settings & SEO", icon: SettingsIcon },
+            { id: "settings", label: "Settings", icon: SettingsIcon },
           ].map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -658,8 +665,100 @@ export default function AdminDashboardPage() {
             </div>
             <p className="absolute right-6 top-6 z-10 hidden font-[cursive] text-xl italic text-emerald-100/90 lg:block">Dream Big,<br />Build Better.</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/fuad-personal.png" alt="Fuad Al Maimun" className="pointer-events-none absolute -right-2 bottom-0 hidden h-48 w-auto object-contain opacity-95 md:block lg:right-40" />
+            <img src={ADMIN_PORTRAIT_SRC} alt="Fuad Al Maimun" className="pointer-events-none absolute -right-2 bottom-0 hidden h-56 w-auto object-contain drop-shadow-[0_0_35px_rgba(46,230,107,0.45)] md:block lg:right-44" />
           </section>
+
+          {/* DASHBOARD (picture design, no overview chart) */}
+          {activeTab === "dashboard" && (
+            <div className="space-y-5">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                {[
+                  { label: "Total Projects", value: projects.length, icon: FolderOpen, tab: "projects" },
+                  { label: "Unread Messages", value: unreadMessagesCount, icon: MessageSquare, tab: "messages" },
+                  { label: "Total Skills", value: skills.length, icon: Wrench, tab: "skills" },
+                  { label: "Last Updated", value: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), icon: CalendarDays, tab: "projects" },
+                ].map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <button key={card.label} onClick={() => setActiveTab(card.tab)} className="rounded-3xl border border-emerald-500/25 bg-[linear-gradient(140deg,#071a10,#020604_75%)] p-4 text-left shadow-[0_0_35px_rgba(46,230,107,0.08)] transition hover:border-emerald-400/60 sm:p-5">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15 text-[#2ee66b]"><Icon size={20} /></span>
+                      <p className="mt-3 text-xs text-gray-400">{card.label}</p>
+                      <p className="mt-1 font-serif text-2xl font-bold text-white">{card.value}</p>
+                      <svg viewBox="0 0 120 28" className="mt-2 h-6 w-full text-[#2ee66b]" fill="none"><path d="M2 22 C20 8 34 26 52 14 S88 4 118 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid gap-5 xl:grid-cols-3">
+                <section className="rounded-3xl border border-emerald-500/25 bg-[#04120a]/80 p-5">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-white"><Zap size={17} className="text-[#2ee66b]" /> Quick Actions</h3>
+                  <div className="mt-4 space-y-2.5">
+                    <button onClick={() => { setActiveTab("projects"); setEditingProject({ title: "", category: "", description: "", detailedDescription: "", image: "", liveUrl: "", githubUrl: "", backendGithubUrl: "", technologiesText: "", order: projects.length + 1 }); }} className="flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#16c653,#2ee66b)] px-4 py-3 text-sm font-bold text-[#04120a] shadow-[0_0_25px_rgba(46,230,107,0.35)]"><Plus size={16} /> Add Project</button>
+                    <button onClick={() => setActiveTab("messages")} className="flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.06] px-4 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/10"><Mail size={15} /> View Messages</button>
+                    <button onClick={() => setActiveTab("profile")} className="flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.06] px-4 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/10"><User size={15} /> Edit Profile</button>
+                    <button onClick={() => setActiveTab("settings")} className="flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.06] px-4 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/10"><SettingsIcon size={15} /> Settings</button>
+                  </div>
+                </section>
+
+                <section className="rounded-3xl border border-emerald-500/25 bg-[#04120a]/80 p-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-white">Recent Activity</h3>
+                    <button onClick={() => setActiveTab("messages")} className="text-xs font-semibold text-[#2ee66b]">View All →</button>
+                  </div>
+                  <div className="mt-4 space-y-4">
+                    {messages.slice(0, 2).map((msg: any) => (
+                      <div key={msg.id || msg._id} className="flex gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-[#2ee66b]"><Mail size={16} /></span>
+                        <div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{msg.isRead ? "Message" : "New message received"}</p><p className="truncate text-xs text-gray-400">{msg.name || msg.email || "Visitor"}</p></div>
+                      </div>
+                    ))}
+                    {projects.slice(0, 2).map((proj: any) => (
+                      <div key={proj.id || proj._id} className="flex gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-[#2ee66b]"><Edit size={15} /></span>
+                        <div className="min-w-0"><p className="text-sm font-semibold text-white">Project Published</p><p className="truncate text-xs text-gray-400">{proj.title}</p></div>
+                      </div>
+                    ))}
+                    {!messages.length && !projects.length && <p className="text-sm text-gray-400">No activity yet.</p>}
+                  </div>
+                </section>
+
+                <section className="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-[radial-gradient(300px_200px_at_90%_100%,rgba(46,230,107,0.35),transparent_65%),#04120a] p-5">
+                  <Rocket size={44} className="absolute -right-2 bottom-4 rotate-45 text-[#2ee66b]/70" />
+                  <h3 className="font-serif text-2xl font-bold text-white">Keep Going!</h3>
+                  <p className="mt-2 max-w-[220px] text-sm text-gray-300">Your portfolio is performing great.</p>
+                  <Link href="/" target="_blank" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#16c653,#2ee66b)] px-5 py-2.5 text-sm font-bold text-[#04120a]">View Portfolio →</Link>
+                </section>
+              </div>
+
+              <section className="rounded-3xl border border-emerald-500/25 bg-[#04120a]/80 p-5">
+                <div className="flex items-center justify-between">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-white"><Layers size={17} className="text-[#2ee66b]" /> Manage Projects</h3>
+                  <button onClick={() => setActiveTab("projects")} className="text-xs font-semibold text-[#2ee66b]">View All Projects →</button>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {projects.slice(0, 3).map((proj: any) => (
+                    <div key={proj.id || proj._id} className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
+                      {proj.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={proj.image} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" /> : <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-emerald-950 text-[#2ee66b]"><Briefcase size={17} /></span>}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold text-white">{proj.title}</p>
+                        <p className="truncate text-xs text-gray-400">{proj.category}</p>
+                      </div>
+                      <div className="hidden gap-1.5 lg:flex">
+                        {(Array.isArray(proj.technologies) ? proj.technologies : []).slice(0, 3).map((tech: string) => (
+                          <span key={tech} className="rounded-full bg-white/[0.07] px-2.5 py-1 text-[11px] text-gray-300">{tech}</span>
+                        ))}
+                      </div>
+                      <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-[#2ee66b]" /> Published</span>
+                      <button onClick={() => { setActiveTab("projects"); setEditingProject({ ...proj, technologiesText: Array.isArray(proj.technologies) ? proj.technologies.join(", ") : "" }); }} className="p-1.5 text-emerald-300" title="Edit"><Edit size={15} /></button>
+                    </div>
+                  ))}
+                  {!projects.length && <p className="text-sm text-gray-400">No projects yet. Add your first project.</p>}
+                </div>
+              </section>
+            </div>
+          )}
+
           {/* TAB 2: PROFILE */}
           {activeTab === "profile" && profile && (
             <form onSubmit={saveProfile} className="space-y-6">
@@ -1010,8 +1109,8 @@ export default function AdminDashboardPage() {
 
               {/* Edit / Create Project Modal */}
               {editingProject && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-emerald-500/30 bg-[#04120a] p-4 text-white shadow-2xl sm:p-6">
+                <div onClick={() => setEditingProject(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-emerald-500/30 bg-[#04120a] p-4 text-white shadow-2xl sm:p-6">
                     <div className="flex items-center justify-between border-b border-emerald-500/20 pb-4 mb-5">
                       <h3 className="text-base font-bold text-white">
                         {editingProject._id ? "Edit Project" : "Add New Project"}
@@ -1245,8 +1344,8 @@ export default function AdminDashboardPage() {
 
               {/* Skill Modal */}
               {editingSkill && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white shadow-2xl sm:p-6 space-y-4">
+                <div onClick={() => setEditingSkill(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white shadow-2xl sm:p-6 space-y-4">
                     <h3 className="text-base font-bold text-white">
                       {editingSkill._id || skills.some((skill) => String(skill.id || skill._id) === String(editingSkill.id)) ? "Edit Skill" : "Add Skill"}
                     </h3>
@@ -1374,8 +1473,8 @@ export default function AdminDashboardPage() {
               </div>
 
               {editingExperience && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
+                <div onClick={() => setEditingExperience(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
                     <h3 className="text-base font-bold text-white">
                       {editingExperience._id ? "Edit Experience" : "Add Experience"}
                     </h3>
@@ -1479,8 +1578,8 @@ export default function AdminDashboardPage() {
               </div>
 
               {editingEducation && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
+                <div onClick={() => setEditingEducation(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
                     <h3 className="text-base font-bold text-white">
                       {editingEducation._id ? "Edit Education" : "Add Education"}
                     </h3>
@@ -1589,8 +1688,8 @@ export default function AdminDashboardPage() {
               </div>
 
               {editingService && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
+                <div onClick={() => setEditingService(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
                     <h3 className="text-base font-bold text-white">
                       {editingService._id ? "Edit Service" : "Add Service"}
                     </h3>
@@ -1683,8 +1782,8 @@ export default function AdminDashboardPage() {
               </div>
 
               {editingTestimonial && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
+                <div onClick={() => setEditingTestimonial(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4">
                     <h3 className="text-base font-bold text-white">
                       {editingTestimonial._id ? "Edit Testimonial" : "Add Testimonial"}
                     </h3>
@@ -1830,8 +1929,8 @@ export default function AdminDashboardPage() {
 
               {/* View Message Modal */}
               {viewingMessage && (
-                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
-                  <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4 shadow-2xl">
+                <div onClick={() => setViewingMessage(null)} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:items-center sm:p-4">
+                  <div onClick={(e) => e.stopPropagation()} className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-emerald-500/30 bg-[#04120a] p-4 text-white sm:p-6 space-y-4 shadow-2xl">
                     <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
                       <div>
                         <span className="text-[10px] uppercase tracking-wider text-emerald-400">Message Details</span>
