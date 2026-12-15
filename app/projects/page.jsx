@@ -10,12 +10,14 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#05020D] text-text-primary">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
-      <main className="pt-16">
+      <div className="lg:pl-[84px]">
+      <main className="pt-20 lg:pt-8">
         <Projects />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

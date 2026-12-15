@@ -239,30 +239,30 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden bg-[#05020D] py-24 font-preahvihear"
+      className="relative overflow-hidden px-4 py-8 sm:px-8 lg:px-12 lg:py-12"
     >
       {/* Background Glow */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[-10%] top-[20%] h-[460px] w-[460px] rounded-full bg-purple-600/10 blur-[150px]" />
-        <div className="absolute right-[-10%] bottom-[15%] h-[460px] w-[460px] rounded-full bg-fuchsia-600/10 blur-[150px]" />
+        <div className="absolute left-[-10%] top-[20%] h-[460px] w-[460px] rounded-full bg-[#2ee66b]/8 blur-[150px]" />
+        <div className="absolute right-[-10%] bottom-[15%] h-[460px] w-[460px] rounded-full bg-[#2ee66b]/6 blur-[150px]" />
       </div>
 
-      <div className="container-safe relative z-10 max-w-6xl">
+      <div className="neon-panel relative z-10 mx-auto max-w-[1360px] rounded-[36px] px-6 py-12 sm:px-10 lg:rounded-[48px] lg:px-14 lg:py-16">
         {/* Section Header */}
         <div className="scroll-reveal mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/40 px-3.5 py-1.5 text-xs tracking-[0.25em] text-purple-300 uppercase backdrop-blur-md">
-            <Sparkles size={14} className="text-purple-400" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs tracking-[0.25em] text-emerald-200 uppercase backdrop-blur-md">
+            <Sparkles size={14} className="text-[#57f287]" />
             <span>Get In Touch</span>
           </div>
 
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Let&apos;s{" "}
-            <span className="bg-gradient-to-r from-purple-300 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#57f287] to-[#2ee66b] bg-clip-text text-transparent">
               Work Together
             </span>
           </h2>
 
-          <p className="mt-4 text-sm leading-relaxed text-gray-400 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
             Have a project in mind, a role to fill, or just want to say hi?
             Drop a message below — I usually reply within 24 hours.
           </p>
@@ -277,32 +277,32 @@ export default function Contact() {
                 href={href}
                 target={href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="group relative flex items-center gap-4 rounded-2xl border border-purple-500/20 bg-[#0d071b]/70 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-[#120824] hover:shadow-lg hover:shadow-purple-950/50 sm:p-5"
+                className="group relative flex items-center gap-4 rounded-2xl border border-white/10 bg-black/35 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:bg-emerald-400/[0.05] sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-900/30 text-purple-300 transition-all duration-300 group-hover:border-purple-400/60 group-hover:bg-purple-600/30 group-hover:text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-200 transition-all duration-300 group-hover:border-emerald-400/60 group-hover:bg-emerald-400/20 group-hover:text-white">
                   <Icon size={19} />
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold tracking-wider text-purple-400 uppercase">
+                  <span className="block text-xs font-semibold tracking-wider text-[#57f287] uppercase">
                     {label}
                   </span>
-                  <span className="block truncate text-sm text-slate-300 transition-colors group-hover:text-white">
+                  <span className="block truncate text-sm text-zinc-300 transition-colors group-hover:text-white">
                     {value}
                   </span>
                 </span>
 
                 <ArrowUpRight
                   size={16}
-                  className="shrink-0 text-purple-400/0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-purple-300"
+                  className="shrink-0 text-[#57f287]/0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-emerald-200"
                 />
               </a>
             ))}
 
             {/* Availability */}
-            <div className="flex flex-col gap-3 rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-950/40 to-[#0d071b]/70 p-4 backdrop-blur-md sm:p-5">
-              <div className="flex items-center gap-3 text-sm text-slate-300">
-                <Clock size={16} className="shrink-0 text-purple-400" />
+            <div className="flex flex-col gap-3 rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 to-black/35 p-4 backdrop-blur-md sm:p-5">
+              <div className="flex items-center gap-3 text-sm text-zinc-300">
+                <Clock size={16} className="shrink-0 text-[#57f287]" />
                 <span>
                   Response time:{" "}
                   <span className="font-semibold text-white">
@@ -311,8 +311,8 @@ export default function Contact() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-sm text-slate-300">
-                <MapPin size={16} className="shrink-0 text-purple-400" />
+              <div className="flex items-center gap-3 text-sm text-zinc-300">
+                <MapPin size={16} className="shrink-0 text-[#57f287]" />
                 <span>
                   Bangladesh ·{" "}
                   <span className="font-semibold text-white">
@@ -327,16 +327,16 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-3xl border border-purple-500/20 bg-[#0d071b]/80 p-5 shadow-2xl shadow-purple-950/40 backdrop-blur-xl sm:p-7"
+            className="rounded-3xl border border-white/10 bg-black/40 p-5 shadow-2xl backdrop-blur-xl sm:p-7"
           >
             {/* Name + Email */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block text-xs font-medium text-slate-400"
+                  className="mb-1.5 block text-xs font-medium text-zinc-400"
                 >
-                  Name <span className="text-purple-400">*</span>
+                  Name <span className="text-[#57f287]">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -366,9 +366,9 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block text-xs font-medium text-slate-400"
+                  className="mb-1.5 block text-xs font-medium text-zinc-400"
                 >
-                  Email <span className="text-purple-400">*</span>
+                  Email <span className="text-[#57f287]">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -400,7 +400,7 @@ export default function Contact() {
             <div className="mt-5">
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block text-xs font-medium text-slate-400"
+                className="mb-1.5 block text-xs font-medium text-zinc-400"
               >
                 Subject
               </label>
@@ -432,9 +432,9 @@ export default function Contact() {
             <div className="mt-5">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block text-xs font-medium text-slate-400"
+                className="mb-1.5 block text-xs font-medium text-zinc-400"
               >
-                Message <span className="text-purple-400">*</span>
+                Message <span className="text-[#57f287]">*</span>
               </label>
               <textarea
                 id="contact-message"
@@ -508,7 +508,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-purple-600/40 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:brightness-100 sm:w-auto sm:text-base"
+                className="btn-neon group w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
               >
                 {isSubmitting ? (
                   <>
@@ -526,7 +526,7 @@ export default function Contact() {
                 )}
               </button>
 
-              <p className="text-center text-xs text-slate-500 sm:text-right">
+              <p className="text-center text-xs text-zinc-500 sm:text-right">
                 Your details stay private — never shared or sold.
               </p>
             </div>

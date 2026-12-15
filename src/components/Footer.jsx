@@ -2,10 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Heart, Mail } from "lucide-react";
 import { SITE, SOCIALS } from "../data/site";
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
   const [socials, setSocials] = useState(SOCIALS);
@@ -25,134 +23,78 @@ export const Footer = () => {
       .catch(() => {});
   }, []);
 
+  const links = [
+    { label: "LinkedIn", href: socials.linkedin, Icon: FaLinkedin },
+    { label: "WhatsApp", href: socials.whatsapp, Icon: FaWhatsapp },
+    { label: "Email", href: `mailto:${email}`, Icon: Mail, lucide: true },
+    { label: "Facebook", href: socials.facebook, Icon: FaFacebook },
+    { label: "Instagram", href: socials.instagram, Icon: FaInstagram },
+    { label: "GitHub", href: socials.github, Icon: FaGithub },
+  ].filter((l) => l.href);
+
   return (
-    <footer
-      id="footer"
-      className="relative scroll-mt-20 overflow-hidden bg-[#0A0518] px-6 py-12 text-white font-['Preahvihear'] md:px-10 lg:px-16"
-    >
-      {/* Top hairline */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
+    <footer id="footer" className="relative overflow-hidden px-6 pb-10 pt-4 sm:px-10 lg:px-14">
+      {/* green wave lines */}
+      <svg
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-36 w-full text-emerald-400/25"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        {[0, 16, 32, 48, 64].map((dy) => (
+          <path
+            key={dy}
+            d={`M0 ${96 + dy} C 240 ${30 + dy}, 420 ${150 + dy}, 720 ${92 + dy} C 1020 ${34 + dy}, 1200 ${140 + dy}, 1440 ${80 + dy}`}
+            stroke="currentColor"
+            strokeWidth="1.2"
+            opacity={1 - dy / 110}
+          />
+        ))}
+      </svg>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/35 to-transparent" aria-hidden="true" />
 
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute -top-20 -left-20 h-64 w-64 rounded-full bg-purple-600/15 blur-[100px]" />
-
-      <div className="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-indigo-600/15 blur-[100px]" />
-
-      {/* Gradient Overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-purple-900/10 via-transparent to-purple-950/20" />
-
-      {/* Main Footer */}
-      <div className="scroll-reveal-soft relative z-10 mx-auto max-w-6xl">
-        {/* Top Content */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-          {/* Left Content */}
-          <div className="max-w-md text-left">
-            <h2 className="text-2xl md:text-3xl font-bold text-white">
-              Thanks for stopping by
-            </h2>
-
-            <p className="mt-3 text-sm text-gray-400 leading-relaxed">
-              Built with React, Next.js and Tailwind CSS. Have a project in
-              mind? Head back to the contact section and let&apos;s talk.
+      <div className="relative mx-auto max-w-[1360px]">
+        <div className="flex flex-col items-start justify-between gap-6 py-8 md:flex-row md:items-center">
+          <div>
+            <p className="font-display text-2xl font-bold text-white">
+              Fuad Al <span className="text-[#2ee66b]">Maimun</span>
+            </p>
+            <p className="mt-1.5 text-sm text-zinc-400">
+              Full Stack Developer — React, Next.js &amp; Node.js
             </p>
           </div>
-
-          {/* Right Content */}
-          <div className="flex flex-col items-start md:items-end gap-3">
-            <p className="text-xs uppercase tracking-[0.2em] text-gray-500">
-              Follow Me
-            </p>
-
-            <div className="flex items-center gap-3">
-              {/* LinkedIn */}
+          <div className="flex items-center gap-2.5">
+            {links.map(({ label, href, Icon, lucide }) => (
               <a
-                href={socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                className="social-ring !h-10 !w-10"
               >
-                <FaLinkedin size={17} />
+                {lucide ? <Icon size={16} /> : <Icon size={16} />}
               </a>
-
-              {/* WhatsApp */}
-              <a
-                href={socials.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
-              >
-                <FaWhatsapp size={17} />
-              </a>
-
-              {/* Email */}
-              <a
-                href={`mailto:${email}`}
-                aria-label="Email"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
-              >
-                <Mail size={17} />
-              </a>
-
-              {/* Facebook */}
-              <a
-                href={socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
-              >
-                <FaFacebook size={17} />
-              </a>
-              {/* Instagram */}
-              <a
-                href={socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="instagram"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
-              >
-                <FaInstagram size={17} />
-              </a>
-
-              {/* GitHub */}
-              <a
-                href={socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
-              >
-                <FaGithub size={17} />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div className="my-7 border-t border-white/10" />
-
-        {/* Bottom Footer */}
-        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-xs text-gray-500">
-            © {CURRENT_YEAR} Fuad Al Maimun. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-4">
-            <p className="text-xs text-gray-600">
-              Designed & Built with React & Tailwind CSS
-            </p>
-
+            ))}
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="Back to top"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white"
+              className="social-ring !h-10 !w-10"
             >
-              <ArrowUp size={15} />
+              <ArrowUp size={16} />
             </button>
           </div>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.07] pb-6 pt-6 text-[13px] text-zinc-400 sm:flex-row sm:items-center">
+          <p>© 2026 Fuad Al Maimun. All rights reserved.</p>
+          <p className="inline-flex items-center gap-1.5">
+            Made with
+            <Heart size={14} className="fill-red-500 text-red-500" aria-label="love" />
+            in Bangladesh
+          </p>
         </div>
       </div>
     </footer>

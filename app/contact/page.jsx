@@ -16,7 +16,7 @@ export function ContactSeoSchema() {
     ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "email": "contact@yourdomain.com",
+      "email": "fuadmaymun0@gmail.com",
       "contactType": "customer support"
     }
   };
@@ -31,12 +31,14 @@ export function ContactSeoSchema() {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#05020D] text-text-primary">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
-      <main className="pt-16">
+      <div className="lg:pl-[84px]">
+      <main className="pt-20 lg:pt-8">
         <Contact />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

@@ -5,10 +5,11 @@ import Footer from "@/components/Footer";
 
 export default function ProjectNotFound() {
   return (
-    <div className="min-h-screen bg-[#05020D] text-text-primary">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
+      <div className="lg:pl-[84px]">
       <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 pt-20 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-300">
           404 · Project Not Found
         </p>
         <h1 className="mb-3 text-3xl font-bold text-white">This project does not exist</h1>
@@ -17,13 +18,14 @@ export default function ProjectNotFound() {
         </p>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-950/40 px-6 py-2.5 text-sm font-semibold text-purple-300 transition hover:bg-purple-600/20 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-6 py-2.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-600/20 hover:text-white"
         >
           <ArrowLeft size={16} />
           Back to Projects
         </Link>
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

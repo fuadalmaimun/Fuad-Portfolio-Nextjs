@@ -65,12 +65,12 @@ export default function RootLayout({ children }) {
           crossOrigin="true"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Preahvihear&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,900&display=swap"
           rel="stylesheet"
         />
         <link rel="icon" type="image/jpeg" href="/images/profile.png" />
       </head>
-      <body className="bg-dark-bg text-text-primary antialiased selection:bg-purple-600 selection:text-white">
+      <body className="bg-[#020604] text-zinc-100 antialiased">
         <JsonLd />
 
         {children}

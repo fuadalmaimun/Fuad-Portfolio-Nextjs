@@ -22,12 +22,14 @@ export default async function ProjectDetailPage({ params }) {
   if (!project) notFound();
 
   return (
-    <div className="min-h-screen bg-[#05020D] text-text-primary">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
-      <main className="pt-24 pb-20">
+      <div className="lg:pl-[84px]">
+      <main className="pb-20 pt-24 lg:pt-12">
         <ProjectCaseStudyView project={project} />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

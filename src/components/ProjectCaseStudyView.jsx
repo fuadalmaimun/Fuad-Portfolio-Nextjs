@@ -36,10 +36,10 @@ function HighlightList({ items, emptyMessage }) {
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="rounded-2xl border border-purple-500/20 bg-purple-950/20 p-4 backdrop-blur-md sm:p-5"
+          className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 backdrop-blur-md sm:p-5"
         >
           <div className="mb-2 flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-purple-400/30 bg-purple-600/30 text-xs font-bold text-purple-300">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-600/30 text-xs font-bold text-emerald-300">
               {idx + 1}
             </span>
             <h4 className="text-sm font-bold text-white sm:text-base">
@@ -67,7 +67,7 @@ export default function ProjectCaseStudyView({ project }) {
         </p>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-950/40 px-6 py-2.5 text-sm font-semibold text-purple-300 hover:bg-purple-600/20 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-6 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-600/20 hover:text-white"
         >
           <ArrowLeft size={16} />
           Back to Projects
@@ -87,7 +87,7 @@ export default function ProjectCaseStudyView({ project }) {
       <div className="mb-8">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-purple-300 hover:text-white transition"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-emerald-300 hover:text-white transition"
         >
           <ArrowLeft size={14} />
           Back to all projects
@@ -95,18 +95,18 @@ export default function ProjectCaseStudyView({ project }) {
       </div>
 
       {/* Main card */}
-      <div className="relative overflow-hidden rounded-3xl border border-purple-500/30 bg-[#0d071b] text-white shadow-2xl shadow-purple-950/70 p-6 sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-[#07130c] text-white shadow-2xl shadow-emerald-950/70 p-6 sm:p-8">
         {/* Ambient glow */}
-        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-purple-600/20 blur-[90px]" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-emerald-600/20 blur-[90px]" />
 
         {/* Header */}
-        <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-purple-500/20 pb-6">
+        <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-emerald-500/20 pb-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-900/30 text-purple-300">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-900/30 text-emerald-300">
               <Layers size={22} />
             </span>
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-purple-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 {project.category || "Case Study"}
               </span>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
@@ -121,7 +121,7 @@ export default function ProjectCaseStudyView({ project }) {
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-purple-950/40 hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-950/40 hover:brightness-110"
               >
                 <Globe size={15} />
                 Live Demo
@@ -134,7 +134,7 @@ export default function ProjectCaseStudyView({ project }) {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-purple-400/30 bg-purple-950/30 px-4 py-2.5 text-xs font-bold text-purple-200 hover:border-purple-400/60 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-4 py-2.5 text-xs font-bold text-emerald-200 hover:border-emerald-400/60 hover:text-white"
               >
                 <FaGithub size={15} />
                 Client Code
@@ -146,7 +146,7 @@ export default function ProjectCaseStudyView({ project }) {
                 href={project.backendGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-purple-400/30 bg-purple-950/30 px-4 py-2.5 text-xs font-bold text-purple-200 hover:border-purple-400/60 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-4 py-2.5 text-xs font-bold text-emerald-200 hover:border-emerald-400/60 hover:text-white"
               >
                 <Server size={14} />
                 Server Code
@@ -156,7 +156,7 @@ export default function ProjectCaseStudyView({ project }) {
         </div>
 
         {/* Banner image preview */}
-        <div className="relative mb-8 overflow-hidden rounded-2xl border border-purple-500/20 bg-[#120824]">
+        <div className="relative mb-8 overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#0a1a10]">
           <div className="h-64 sm:h-80 md:h-96 w-full overflow-hidden">
             {project.image ? (
               <img
@@ -165,26 +165,26 @@ export default function ProjectCaseStudyView({ project }) {
                 className="h-full w-full object-cover object-top"
               />
             ) : (
-              <div className="flex h-full items-center justify-center bg-gradient-to-br from-purple-950 to-[#0e071e]">
-                <span className="text-3xl font-bold text-purple-300">
+              <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-950 to-[#0e071e]">
+                <span className="text-3xl font-bold text-emerald-300">
                   {project.title}
                 </span>
               </div>
             )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d071b] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07130c] via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-purple-600/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+            <span className="rounded-full bg-emerald-600/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
               {project.status || "Active Project"}
             </span>
-            <p className="text-xs text-purple-200/90 font-medium">
+            <p className="text-xs text-emerald-200/90 font-medium">
               Role: <span className="font-bold text-white">{project.role || "Full Stack Developer"}</span>
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mb-8 flex overflow-x-auto border-b border-purple-500/20 pb-px scrollbar-none gap-2">
+        <div className="mb-8 flex overflow-x-auto border-b border-emerald-500/20 pb-px scrollbar-none gap-2">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -194,11 +194,11 @@ export default function ProjectCaseStudyView({ project }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                   isActive
-                    ? "bg-purple-600/30 border border-purple-400/40 text-purple-200 shadow-lg shadow-purple-950/40"
+                    ? "bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 shadow-lg shadow-emerald-950/40"
                     : "text-gray-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-purple-300" : "text-gray-400"} />
+                <Icon size={14} className={isActive ? "text-emerald-300" : "text-gray-400"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -223,9 +223,9 @@ export default function ProjectCaseStudyView({ project }) {
                     {project.features.map((feature, idx) => (
                       <div
                         key={idx}
-                        className="flex items-start gap-2.5 rounded-xl border border-purple-500/10 bg-purple-950/15 p-3"
+                        className="flex items-start gap-2.5 rounded-xl border border-emerald-500/10 bg-emerald-950/15 p-3"
                       >
-                        <CheckCircle2 size={16} className="text-purple-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                         <span className="text-xs sm:text-sm text-gray-300">{feature}</span>
                       </div>
                     ))}
@@ -242,7 +242,7 @@ export default function ProjectCaseStudyView({ project }) {
                 {project.technologies?.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="rounded-xl border border-purple-500/20 bg-purple-950/30 px-4 py-2 text-xs font-semibold text-purple-200"
+                    className="rounded-xl border border-emerald-500/20 bg-emerald-950/30 px-4 py-2 text-xs font-semibold text-emerald-200"
                   >
                     {tech}
                   </span>

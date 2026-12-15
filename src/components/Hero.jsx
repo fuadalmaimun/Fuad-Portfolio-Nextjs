@@ -1,316 +1,161 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import CVPreview from "@/components/CVPreview";
-import { SITE } from "../data/site";
-
-const TEXTS = [
-  "Fuad Al Maimun",
-  "Full-Stack Web Developer",
-  "Passionate Web Developer",
-  "Building Modern Web Apps",
-];
-
-const FALLBACK_ROLES = [
-  "Full-Stack Web Developer",
-  "Passionate Web Developer",
-  "Building Modern Web Apps",
-];
+import React, { useEffect, useState } from "react";
+import { ArrowRight, Download, Mail } from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { SITE, SOCIALS } from "../data/site";
+import { PORTRAIT_SRC, ROCK_SRC, TREE_SRC } from "../data/hero-assets";
 
 const Hero = ({ initialProfile = null }) => {
   const [profile, setProfile] = useState(initialProfile);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [displayText, setDisplayText] = useState("");
-  const [textIndex, setTextIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    setIsLoaded(true);
     if (!initialProfile) {
       fetch("/api/public/profile")
         .then((r) => (r.ok ? r.json() : null))
         .then((res) => {
-          if (res?.success && res?.data) {
-            setProfile(res.data);
-          }
+          if (res?.success && res?.data) setProfile(res.data);
         })
         .catch(() => {});
     }
   }, [initialProfile]);
 
-  const fullName = (profile?.name || SITE.name || "Fuad Al Maimun").trim();
-  const [firstName, ...nameRest] = fullName.split(" ");
-  const restName = nameRest.join(" ");
+  const email = profile?.email || SITE.email;
+  const resumeUrl = profile?.resumeUrl || SITE.resume.url;
+  const resumeName = profile?.resumeDownloadName || SITE.resume.downloadName;
 
-  const activeTexts =
-    profile?.rotatingTexts && profile.rotatingTexts.length > 0
-      ? profile.rotatingTexts
-      : TEXTS;
-
-  // Roles rotate under the static name, so drop the duplicated name entry.
-  const roles = useMemo(() => {
-    const filtered = activeTexts.filter(
-      (text) => text && text.trim().toLowerCase() !== fullName.toLowerCase()
-    );
-
-    return filtered.length > 0 ? filtered : FALLBACK_ROLES;
-  }, [activeTexts, fullName]);
-
-  // Typing animation
-  useEffect(() => {
-    const currentText = roles[textIndex % roles.length] || FALLBACK_ROLES[0];
-    let timer;
-
-    if (!isDeleting && displayText === currentText) {
-      timer = setTimeout(() => {
-        setIsDeleting(true);
-      }, 1800);
-    } else if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setTextIndex((prev) => (prev + 1) % roles.length);
-    } else {
-      timer = setTimeout(
-        () => {
-          setDisplayText(
-            isDeleting
-              ? currentText.slice(0, displayText.length - 1)
-              : currentText.slice(0, displayText.length + 1)
-          );
-        },
-        isDeleting ? 40 : 95
-      );
-    }
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, textIndex, roles]);
-
-  // Scroll to projects
-  const scrollToProjects = () => {
-    const projectsEl = document.getElementById("projects");
-
-    if (projectsEl) {
-      projectsEl.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    } else {
-      window.scrollTo({
-        top: document.documentElement.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  };
+  const socials = [
+    { label: "GitHub", href: SOCIALS.github, Icon: FaGithub },
+    { label: "LinkedIn", href: SOCIALS.linkedin, Icon: FaLinkedin },
+    { label: "Instagram", href: SOCIALS.instagram, Icon: FaInstagram },
+    { label: "Email", href: `mailto:${email}`, Icon: Mail, lucide: true },
+  ];
 
   return (
-    <section
-      id="home"
-      className="relative min-h-[100svh] overflow-hidden text-white"
-    >
-      {/* ================= Content ================= */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl items-center px-5 pb-28 pt-28 sm:px-8 sm:pb-32 sm:pt-32 md:px-10 lg:px-12 lg:pb-24 lg:pt-24">
-        <div className="grid w-full grid-cols-1 items-center gap-12 sm:gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-16">
-          {/* ---------- Intro copy ---------- */}
-          <div
-            className={`order-2 min-w-0 text-center transition-all duration-1000 ease-out lg:order-1 lg:text-left ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }`}
-          >
-            {/* Eyebrow */}
-            <div className="mb-5 flex items-center justify-center gap-3 sm:mb-6 lg:justify-start">
-              <span className="h-px w-10 shrink-0 bg-gradient-to-r from-transparent to-purple-400 sm:w-14" />
+    <section id="home" className="relative overflow-hidden">
+      <div className="stars pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-purple-200/90 sm:text-xs sm:tracking-[0.32em]">
-                {profile?.welcomeBadge || "Welcome to my portfolio"}
-              </span>
-            </div>
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 px-5 pb-0 pt-24 sm:px-10 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:px-14 lg:pt-10 xl:px-20">
+        {/* Copy */}
+        <div className="relative z-20 flex flex-col justify-center pb-4 pt-2 lg:pb-28 lg:pt-16">
+          <p className="rise inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm text-zinc-200 backdrop-blur">
+            <span aria-hidden="true">👋</span> Hello, I&apos;m
+          </p>
 
-            {/* Name */}
-            <p className="text-lg font-normal text-slate-200 sm:text-xl lg:text-2xl">
-              Hi, I&apos;m
-            </p>
+          <h1 className="rise rise-1 font-display mt-5 text-[17vw] font-extrabold leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-[92px] xl:text-[108px]">
+            Fuad Al
+            <span className="block text-[#2ee66b] drop-shadow-[0_0_26px_rgba(46,230,107,0.35)]">
+              Maimun
+            </span>
+          </h1>
 
-            <h1 className="mt-1 text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl">
-              <span className="bg-gradient-to-r from-purple-300 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(168,85,247,0.25)]">
-                {firstName}
-              </span>{" "}
-              <span className="text-white">{restName}</span>
-            </h1>
+          <p className="rise rise-2 font-display mt-4 text-2xl font-semibold text-zinc-100 sm:text-[32px]">
+            Full Stack Developer{" "}
+            <span className="text-[#2ee66b]" aria-hidden="true">—</span>
+          </p>
 
-            {/* Rotating role with hand-drawn underline */}
-            <div className="relative mt-3 inline-block max-w-full sm:mt-4">
-              <p
-                className="min-h-[1.4em] text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
-                aria-live="polite"
-              >
-                <span className="bg-gradient-to-r from-purple-300 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
-                  {displayText}
-                </span>
+          <p className="rise rise-2 mt-4 max-w-[520px] text-[15px] leading-7 text-zinc-300 sm:text-base">
+            I craft modern, high-performance web applications with React,
+            Next.js, and Node.js to build better digital experiences.
+          </p>
 
-                <span className="hero-cursor ml-1 inline-block h-[0.9em] w-[2px] rounded-full bg-fuchsia-400 align-middle sm:w-[3px]" />
-              </p>
-
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 240 14"
-                fill="none"
-                className="mt-1 h-2.5 w-40 text-purple-500/80 sm:w-52 lg:w-60"
-              >
-                <path
-                  d="M2 9C46 3 96 2 140 5c28 2 62 4 98 2"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            {/* Description */}
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-300/90 sm:text-base sm:leading-8 lg:mx-0">
-              {profile?.description ||
-                "I specialize in crafting high-performance, modern web applications using React, Next.js, TypeScript, and clean architecture."}
-            </p>
-
-            {/* Buttons */}
-            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4 lg:justify-start">
-              <button
-                onClick={scrollToProjects}
-                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-600 to-violet-600 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(168,85,247,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_55px_-16px_rgba(217,70,239,0.85)] hover:brightness-110 sm:w-auto sm:text-base"
-              >
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
-                <span className="relative">View Projects</span>
-
-                <ArrowRight
-                  size={18}
-                  className="relative transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </button>
-
-              <div className="flex w-full justify-center sm:w-auto">
-                <CVPreview />
-              </div>
-            </div>
-
-            {/* Social links */}
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 sm:mt-10 lg:justify-start">
-              <span className="text-sm text-slate-300">Connect with me:</span>
-
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={`mailto:${profile?.email || SITE.email}`}
-                  aria-label="Email"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/60 hover:bg-purple-500/15 hover:text-white hover:shadow-[0_12px_30px_-12px_rgba(168,85,247,0.9)]"
-                >
-                  <Mail size={18} />
-                </a>
-
-                <a
-                  href="https://github.com/fuadalmaimun"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/60 hover:bg-purple-500/15 hover:text-white hover:shadow-[0_12px_30px_-12px_rgba(168,85,247,0.9)]"
-                >
-                  <FaGithub size={18} />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/fuad-al-maimun-97ba42399/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/60 hover:bg-purple-500/15 hover:text-white hover:shadow-[0_12px_30px_-12px_rgba(168,85,247,0.9)]"
-                >
-                  <FaLinkedin size={18} />
-                </a>
-              </div>
-            </div>
+          <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#projects" className="btn-neon">
+              Explore My Work <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href={resumeUrl} download={resumeName} className="btn-ghost">
+              <Download size={17} aria-hidden="true" /> Download CV
+            </a>
           </div>
 
-          {/* ---------- Profile visual ---------- */}
-          <div
-            className={`order-1 flex min-w-0 justify-center transition-all delay-150 duration-1000 ease-out lg:order-2 lg:justify-end ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }`}
-          >
-            <div className="group relative flex aspect-square w-full max-w-[250px] items-center justify-center sm:max-w-[310px] md:max-w-[350px] lg:max-w-[440px] xl:max-w-[500px]">
-              {/* Breathing ambient glow */}
-              <div className="glow-breathe absolute inset-[2%] rounded-full bg-purple-600/30 blur-[70px] sm:blur-[100px]" />
-
-              {/* Soft inner halo */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/15 via-fuchsia-500/5 to-transparent" />
-
-              {/* Static outer rings */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-[-4%] rounded-full border border-purple-400/20"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-[-1.5%] rounded-full border border-purple-300/15"
-              />
-
-              {/* Rotating gradient ring */}
-              <div
-                aria-hidden="true"
-                className="profile-ring absolute inset-0 rounded-full"
-              />
-
-              {/* Orbiting accent ring + dot */}
-              <div
-                aria-hidden="true"
-                className="orbit-ring absolute inset-[-7%] rounded-full border border-dashed border-purple-400/20"
+          <div className="rise rise-4 mt-8 flex items-center gap-3">
+            {socials.map(({ label, href, Icon, lucide }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                className="social-ring"
               >
-                <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_18px_rgba(232,121,249,0.95)]" />
-              </div>
+                {lucide ? <Icon size={18} /> : <Icon size={18} />}
+              </a>
+            ))}
+          </div>
+        </div>
 
-              <div
-                aria-hidden="true"
-                className="orbit-ring-counter absolute inset-[7%] rounded-full border border-purple-400/10"
-              >
-                <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-purple-300 shadow-[0_0_16px_rgba(192,132,252,0.95)]" />
-              </div>
+        {/* Portrait scene */}
+        <div className="relative z-10 mx-auto w-full max-w-[620px] lg:max-w-none">
+          <div className="relative h-[480px] sm:h-[560px] lg:h-full lg:min-h-[100svh]">
+            <div
+              className="moon absolute right-[-12%] top-[-4%] aspect-square w-[88%] max-w-[620px] lg:right-[-6%] lg:top-[2%] lg:w-[112%]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute right-[6%] top-[38%] h-64 w-64 rounded-full bg-[#2ee66b]/20 blur-[90px]"
+              aria-hidden="true"
+            />
+            {/* orbit arc */}
+            <svg
+              className="pointer-events-none absolute right-[2%] top-[16%] h-[62%] w-[92%] text-emerald-300/50"
+              viewBox="0 0 400 400"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse cx="200" cy="200" rx="196" ry="150" transform="rotate(-24 200 200)" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
 
-              {/* Profile image */}
-              <div className="relative z-10 h-[86%] w-[86%] overflow-hidden rounded-full border border-purple-300/30 bg-gradient-to-br from-purple-950 to-[#120b1d] p-1.5 shadow-[0_35px_100px_-25px_rgba(168,85,247,0.75)] sm:p-2.5">
-                <div className="h-full w-full overflow-hidden rounded-full bg-[#100a18] ring-1 ring-inset ring-white/10">
-                  <img
-                    src={profile?.profileImage || "/images/profile.png.jpeg"}
-                    alt="Fuad Al Maimun - Full Stack Developer"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            </div>
+            <p className="font-hand absolute right-1 top-[24%] z-20 -rotate-6 text-[26px] leading-tight text-zinc-100 sm:right-4 sm:text-[32px] lg:top-[27%]">
+              Build. Innovate.
+              <span className="block pl-8">Grow.</span>
+              <span className="mt-1 block h-[2px] w-24 rotate-[-4deg] rounded bg-[#2ee66b]/80" aria-hidden="true" />
+            </p>
+
+            {/* clouds */}
+            <div className="pointer-events-none absolute bottom-[13%] left-[-6%] h-28 w-72 rounded-full bg-zinc-400/14 blur-2xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute bottom-[17%] left-[8%] h-20 w-52 rounded-full bg-zinc-300/10 blur-xl" aria-hidden="true" />
+
+            <img
+              src={PORTRAIT_SRC}
+              alt="Fuad Al Maimun wearing a black suit and white shirt"
+              width={640}
+              height={922}
+              fetchPriority="high"
+              className="absolute bottom-[6%] left-1/2 z-10 h-[82%] w-auto max-w-[88%] -translate-x-1/2 object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.65)] lg:h-[86%]"
+            />
+
+            <img
+              src={TREE_SRC}
+              alt=""
+              aria-hidden="true"
+              width={248}
+              height={364}
+              className="float-soft absolute bottom-[15%] right-0 z-10 w-24 sm:w-32 lg:bottom-[17%] lg:right-[1%] lg:w-36"
+            />
+
+            <img
+              src={ROCK_SRC}
+              alt=""
+              aria-hidden="true"
+              width={766}
+              height={156}
+              className="absolute bottom-0 left-1/2 z-20 w-[135%] max-w-none -translate-x-1/2 lg:w-[150%]"
+            />
+
+            <a
+              href="#about"
+              className="absolute bottom-5 left-2 z-30 hidden flex-col items-center gap-1.5 text-[11px] text-zinc-300 transition hover:text-[#2ee66b] sm:flex lg:left-6"
+              aria-label="Scroll down to About section"
+            >
+              <span className="flex h-9 w-[22px] items-start justify-center rounded-full border-[1.5px] border-zinc-300/80 pt-1.5">
+                <span className="scroll-dot h-2 w-1 rounded-full bg-zinc-100" />
+              </span>
+              Scroll Down
+            </a>
           </div>
         </div>
       </div>
-
-      {/* ================= Scroll cue ================= */}
-      <a
-        href="#about"
-        aria-label="Scroll to the about section"
-        className="group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-end gap-4 md:flex"
-      >
-        <span className="mb-3 h-px w-20 bg-gradient-to-r from-transparent to-purple-400/50 transition-all duration-300 group-hover:w-28 group-hover:to-purple-300 lg:w-24" />
-
-        <span className="flex flex-col items-center gap-2 text-slate-400 transition-colors duration-300 group-hover:text-purple-200">
-          <span className="flex h-9 w-6 items-start justify-center rounded-full border border-purple-300/40 p-1">
-            <span className="h-1.5 w-1 animate-bounce rounded-full bg-purple-300" />
-          </span>
-
-          <span className="text-[10px] font-medium uppercase tracking-[0.3em]">
-            Scroll Down
-          </span>
-        </span>
-
-        <span className="mb-3 h-px w-20 bg-gradient-to-l from-transparent to-purple-400/50 transition-all duration-300 group-hover:w-28 group-hover:to-purple-300 lg:w-24" />
-      </a>
     </section>
   );
 };

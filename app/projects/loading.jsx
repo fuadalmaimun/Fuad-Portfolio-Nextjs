@@ -4,11 +4,12 @@ import { LoaderCircle } from "lucide-react";
 
 export default function ProjectsLoading() {
   return (
-    <div className="min-h-screen bg-[#05020D] text-text-primary">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
+      <div className="lg:pl-[84px]">
       <main className="flex min-h-[70vh] items-center justify-center pt-20">
         <div
-          className="flex flex-col items-center gap-4 text-purple-300"
+          className="flex flex-col items-center gap-4 text-emerald-300"
           role="status"
           aria-live="polite"
         >
@@ -17,6 +18,7 @@ export default function ProjectsLoading() {
         </div>
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

@@ -37,10 +37,10 @@ function HighlightList({ items, emptyMessage }) {
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="rounded-2xl border border-purple-500/20 bg-purple-950/20 p-4 backdrop-blur-md sm:p-5"
+          className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 backdrop-blur-md sm:p-5"
         >
           <div className="mb-2 flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-purple-400/30 bg-purple-600/30 text-xs font-bold text-purple-300">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-600/30 text-xs font-bold text-emerald-300">
               {idx + 1}
             </span>
             <h4 className="text-sm font-bold text-white sm:text-base">
@@ -109,19 +109,19 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
 
       {/* Modal Dialog Card */}
       <div
-        className="relative z-10 flex flex-col h-[90vh] max-h-[820px] w-full max-w-4xl overflow-hidden rounded-3xl border border-purple-500/30 bg-[#0d071b] text-white shadow-2xl shadow-purple-950/70 animate-modal-scale"
+        className="relative z-10 flex flex-col h-[90vh] max-h-[820px] w-full max-w-4xl overflow-hidden rounded-3xl border border-emerald-500/30 bg-[#07130c] text-white shadow-2xl shadow-emerald-950/70 animate-modal-scale"
       >
         {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-purple-600/20 blur-[90px]" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-emerald-600/20 blur-[90px]" />
 
         {/* Modal Top Header */}
-        <div className="relative flex shrink-0 items-center justify-between border-b border-purple-500/20 px-5 py-3.5 sm:px-7 bg-[#0a0515]/95 backdrop-blur-lg">
+        <div className="relative flex shrink-0 items-center justify-between border-b border-emerald-500/20 px-5 py-3.5 sm:px-7 bg-[#0a0515]/95 backdrop-blur-lg">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-900/30 text-purple-300">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-900/30 text-emerald-300">
               <Layers size={18} />
             </span>
             <div>
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-purple-400">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
                 {project.category || "Featured Project"}
               </span>
               <h2
@@ -136,7 +136,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:border-purple-400/50 hover:bg-purple-600/20 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:border-emerald-400/50 hover:bg-emerald-600/20 hover:text-white"
           >
             <X size={18} />
           </button>
@@ -145,7 +145,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
         {/* Modal Scrollable Body */}
         <div className="flex-1 min-h-0 overflow-y-auto px-5 py-5 sm:px-7 space-y-5">
           {/* Banner & Media Preview */}
-          <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-[#120824] shadow-inner">
+          <div className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#0a1a10] shadow-inner">
             <div className="h-44 sm:h-56 md:h-64 w-full overflow-hidden">
               {project.image ? (
                 <img
@@ -154,20 +154,20 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                   className="h-full w-full object-cover object-top"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-purple-950 to-[#0e071e]">
-                  <span className="text-2xl font-bold text-purple-300">{project.title}</span>
+                <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-950 to-[#0e071e]">
+                  <span className="text-2xl font-bold text-emerald-300">{project.title}</span>
                 </div>
               )}
             </div>
             {/* Gradient Overlay for Title */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d071b] via-[#0d071b]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07130c] via-[#07130c]/40 to-transparent" />
 
             <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2.5">
               <div>
-                <span className="inline-block rounded-full bg-purple-600/80 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                <span className="inline-block rounded-full bg-emerald-600/80 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                   {project.status || "Active Project"}
                 </span>
-                <p className="mt-1 text-xs text-purple-200/90 font-medium">
+                <p className="mt-1 text-xs text-emerald-200/90 font-medium">
                   Role: <span className="text-white">{project.role || "Full Stack Developer"}</span>
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-purple-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-purple-900/40 hover:bg-purple-500 transition-all hover:scale-105"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-500 transition-all hover:scale-105"
                   >
                     <Globe size={13} />
                     <span>Live Demo</span>
@@ -191,7 +191,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                     href={githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/60 px-3.5 py-1.5 text-xs font-semibold text-gray-200 hover:border-purple-400 hover:text-white transition-all hover:scale-105 backdrop-blur-md"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/60 px-3.5 py-1.5 text-xs font-semibold text-gray-200 hover:border-emerald-400 hover:text-white transition-all hover:scale-105 backdrop-blur-md"
                   >
                     <FaGithub size={13} />
                     <span>Source</span>
@@ -206,7 +206,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
           <div
             role="tablist"
             aria-label="Case study sections"
-            className="flex flex-wrap items-center gap-2 border-b border-purple-500/20 pb-3"
+            className="flex flex-wrap items-center gap-2 border-b border-emerald-500/20 pb-3"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -221,7 +221,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:gap-2 sm:text-sm ${
                     isActive
-                      ? "border border-purple-500/50 bg-purple-600/30 text-purple-200 shadow-md shadow-purple-950/40"
+                      ? "border border-emerald-500/50 bg-emerald-600/30 text-emerald-200 shadow-md shadow-emerald-950/40"
                       : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
@@ -244,16 +244,16 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
 
               {project.features && project.features.length > 0 && (
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider text-purple-400 font-semibold mb-3">
+                  <h3 className="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-3">
                     Key Highlights & Features
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {project.features.map((feature, idx) => (
                       <div
                         key={idx}
-                        className="flex items-start gap-2.5 rounded-xl border border-purple-500/15 bg-purple-950/20 p-3 text-xs text-gray-300"
+                        className="flex items-start gap-2.5 rounded-xl border border-emerald-500/15 bg-emerald-950/20 p-3 text-xs text-gray-300"
                       >
-                        <CheckCircle2 size={15} className="text-purple-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -277,14 +277,14 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                 {project.technologies?.map((tech, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 rounded-xl border border-purple-500/20 bg-gradient-to-r from-purple-950/30 to-[#120824] p-3.5 hover:border-purple-400/40 transition-all"
+                    className="flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-950/30 to-[#0a1a10] p-3.5 hover:border-emerald-400/40 transition-all"
                   >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-400/30 bg-purple-900/40 text-purple-300 font-bold text-xs">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-900/40 text-emerald-300 font-bold text-xs">
                       {tech.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
                       <h4 className="text-sm font-semibold text-white">{tech}</h4>
-                      <span className="text-[10px] text-purple-400">Core Dependency</span>
+                      <span className="text-[10px] text-emerald-400">Core Dependency</span>
                     </div>
                   </div>
                 ))}
@@ -305,7 +305,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
               </div>
 
               {project.stateManagement?.summary && (
-                <p className="rounded-2xl border border-purple-500/20 bg-purple-950/20 p-4 text-xs leading-relaxed text-gray-300 sm:text-sm">
+                <p className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 text-xs leading-relaxed text-gray-300 sm:text-sm">
                   {project.stateManagement.summary}
                 </p>
               )}
@@ -330,7 +330,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
               </div>
 
               {project.backendArchitecture?.summary && (
-                <p className="rounded-2xl border border-purple-500/20 bg-purple-950/20 p-4 text-xs leading-relaxed text-gray-300 sm:text-sm">
+                <p className="rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 text-xs leading-relaxed text-gray-300 sm:text-sm">
                   {project.backendArchitecture.summary}
                 </p>
               )}
@@ -378,13 +378,13 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                   project.futurePlans.map((plan, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 rounded-2xl border border-purple-500/20 bg-purple-950/20 p-4 hover:border-purple-400/40 transition-all"
+                      className="flex items-start gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-4 hover:border-emerald-400/40 transition-all"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-900/40 border border-purple-400/30 text-purple-300">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-900/40 border border-emerald-400/30 text-emerald-300">
                         <Rocket size={16} />
                       </div>
                       <div>
-                        <span className="text-[10px] uppercase font-semibold text-purple-400">
+                        <span className="text-[10px] uppercase font-semibold text-emerald-400">
                           Phase {idx + 1}
                         </span>
                         <p className="text-xs sm:text-sm text-gray-200 leading-snug mt-1">
@@ -402,9 +402,9 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
         </div>
 
         {/* Modal Bottom Fixed Footer */}
-        <div className="flex shrink-0 flex-col-reverse sm:flex-row items-center justify-between gap-3 border-t border-purple-500/20 bg-[#0a0515]/95 px-5 py-3.5 sm:px-7">
+        <div className="flex shrink-0 flex-col-reverse sm:flex-row items-center justify-between gap-3 border-t border-emerald-500/20 bg-[#0a0515]/95 px-5 py-3.5 sm:px-7">
           <p className="text-xs text-gray-500">
-            Press <kbd className="rounded border border-purple-500/30 bg-purple-950/40 px-1.5 py-0.5 text-[10px] text-purple-300">Esc</kbd> or click outside to close
+            Press <kbd className="rounded border border-emerald-500/30 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] text-emerald-300">Esc</kbd> or click outside to close
           </p>
 
           <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
@@ -419,7 +419,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-500 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
               >
                 <Globe size={14} />
                 <span>Visit Project</span>

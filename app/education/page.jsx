@@ -9,12 +9,14 @@ export const metadata = {
 
 export default function EducationPage() {
   return (
-    <div className="min-h-screen bg-[#08050d] text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#020604] text-zinc-100">
       <Navbar />
-      <main className="pt-20">
+      <div className="lg:pl-[84px]">
+      <main className="pt-20 lg:pt-8">
         <Education />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }
