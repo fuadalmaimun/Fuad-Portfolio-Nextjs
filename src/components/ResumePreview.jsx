@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Briefcase,
   Code2,
@@ -78,7 +79,10 @@ export default function ResumePreview() {
         <Eye size={17} aria-hidden="true" /> View Resume
       </button>
 
-      {open && (
+      {/* Portal to body: the hero's rise animation transform would otherwise
+          become the containing block and collapse the fixed modal. */}
+      {open &&
+        createPortal(
         <div
           className={`resume-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/70 p-3 backdrop-blur-md sm:p-6 ${
             closing ? "is-closing" : ""
@@ -205,8 +209,9 @@ export default function ResumePreview() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }
