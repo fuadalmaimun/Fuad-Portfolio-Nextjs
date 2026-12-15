@@ -2,6 +2,13 @@ import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
+export const metadata = {
+  title: "Contact",
+  description:
+    "Contact Fuad Al Maimun, Full Stack Developer from Dhaka, Bangladesh, for web development projects and opportunities.",
+  alternates: { canonical: "/contact" },
+};
+
 export function ContactSeoSchema() {
   const structuredData = {
     "@context": "https://schema.org",

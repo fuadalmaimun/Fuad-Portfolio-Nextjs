@@ -3,7 +3,8 @@ import SkillsShowcase from "@/components/SkillsShowcase";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Skills | Fuad Al Maimun",
+  title: "Skills",
+  alternates: { canonical: "/skills" },
   description: "Technical skills and technologies Fuad Al Maimun specializes in.",
 };
 

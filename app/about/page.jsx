@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "About Me",
+  alternates: { canonical: "/about" },
   description:
     "Learn more about Fuad Al Maimun, full-stack web developer background, principles, and journey.",
 };

@@ -3,7 +3,8 @@ import Education from "@/components/Education";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Education | Fuad Al Maimun",
+  title: "Education",
+  alternates: { canonical: "/education" },
   description: "Academic and professional education journey of Fuad Al Maimun.",
 };
 
