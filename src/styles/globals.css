@@ -800,3 +800,25 @@ body {
 .orbit-arc {
   filter: drop-shadow(0 0 6px rgba(110, 255, 180, 0.75));
 }
+
+/* Resume preview modal — fixed in place, smooth open/close */
+@keyframes resume-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes resume-card-in {
+  from { opacity: 0; transform: translateY(34px) scale(0.965); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.resume-modal-backdrop { animation: resume-backdrop-in .3s ease both; }
+.resume-modal-card { animation: resume-card-in .45s cubic-bezier(.22,.9,.3,1) both; }
+.resume-modal-backdrop.is-closing { opacity: 0; transition: opacity .26s ease; }
+.resume-modal-card.is-closing {
+  opacity: 0; transform: translateY(22px) scale(0.97);
+  transition: opacity .26s ease, transform .26s ease;
+}
+.resume-scroll { scrollbar-width: thin; scrollbar-color: #16a34a #e7f2ea; }
+.resume-scroll::-webkit-scrollbar { width: 8px; }
+.resume-scroll::-webkit-scrollbar-track { background: #e7f2ea; }
+.resume-scroll::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .resume-modal-backdrop, .resume-modal-card { animation: none; }
+  .resume-modal-card.is-closing { transform: none; }
+}

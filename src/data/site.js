@@ -4,9 +4,9 @@ export const SITE = {
   email: "fuadmaymun0@gmail.com",
   phone: "+880 1300 725948",
   resume: {
-    // Encoded so the path works in hrefs, downloads and iframes alike.
-    url: "/Fuad Al Maimun_Full Stack_ Resume.pdf",
-    downloadName: "Fuad Al Maimun_Full Stack_ Resume.pdf",
+    // Fallback only — the preview modal downloads the embedded latest PDF.
+    url: "/Fuad%20Al%20Maimun_Full%20Stack_%20Resume.pdf",
+    downloadName: "Fuad_Al_Maimun_Full_Stack_Resume.pdf",
   },
 };
 

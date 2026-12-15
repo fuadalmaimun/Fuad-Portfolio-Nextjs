@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SITE, SOCIALS } from "../data/site";
+import ResumePreview from "./ResumePreview";
 import { CLOUD_SRC, PLANET_SRC, PORTRAIT_SRC, ROCK_SRC, TREE_SRC } from "../data/hero-assets";
 
 const ROLES = [
@@ -64,8 +65,6 @@ const Hero = ({ initialProfile = null }) => {
   }, [initialProfile]);
 
   const email = profile?.email || SITE.email;
-  const resumeUrl = profile?.resumeUrl || SITE.resume.url;
-  const resumeName = profile?.resumeDownloadName || SITE.resume.downloadName;
 
   const socials = [
     { label: "GitHub", href: SOCIALS.github, Icon: FaGithub },
@@ -111,9 +110,7 @@ const Hero = ({ initialProfile = null }) => {
             <a href="#projects" className="btn-neon">
               Explore My Work <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a href={resumeUrl} download={resumeName} className="btn-ghost">
-              <Download size={17} aria-hidden="true" /> Download CV
-            </a>
+            <ResumePreview />
           </div>
 
           <div className="rise rise-4 mt-8 flex items-center gap-3">
