@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { FaFacebook, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { ArrowUp, Mail } from "lucide-react";
 import { SITE, SOCIALS } from "../data/site";
 
@@ -104,6 +104,16 @@ export const Footer = () => {
                 className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
               >
                 <FaFacebook size={17} />
+              </a>
+              {/* Instagram */}
+              <a
+                href={socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="instagram"
+                className="p-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/30 hover:bg-purple-600/20 hover:text-white hover:shadow-lg hover:shadow-purple-950/50"
+              >
+                <FaInstagram size={17} />
               </a>
 
               {/* GitHub */}
