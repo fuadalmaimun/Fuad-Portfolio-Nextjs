@@ -81,14 +81,14 @@ export default function ImageUploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+      <label className="block text-xs font-semibold uppercase tracking-wider text-emerald-300">
         {label}
       </label>
 
       {/* Main Container */}
       <div className="flex flex-col sm:flex-row gap-4 items-start">
         {/* Preview Box */}
-        <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#120824] flex items-center justify-center shadow-inner">
+        <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#071a10] flex items-center justify-center shadow-inner">
           {preview ? (
             <img
               src={preview}
@@ -101,8 +101,8 @@ export default function ImageUploadField({
 
           {uploading && (
             <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center gap-1">
-              <Loader2 size={20} className="animate-spin text-purple-400" />
-              <span className="text-[10px] text-purple-200">Uploading...</span>
+              <Loader2 size={20} className="animate-spin text-emerald-400" />
+              <span className="text-[10px] text-emerald-200">Uploading...</span>
             </div>
           )}
 
@@ -128,7 +128,7 @@ export default function ImageUploadField({
                 setPreview(e.target.value);
               }}
               placeholder={placeholder}
-              className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none transition focus:border-purple-400 focus:bg-purple-950/20"
+              className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none transition focus:border-emerald-400 focus:bg-emerald-950/20"
             />
 
             <input
@@ -143,9 +143,9 @@ export default function ImageUploadField({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-purple-500/40 bg-purple-950/40 px-3.5 py-2.5 text-xs font-semibold text-purple-200 transition hover:bg-purple-600/20 hover:text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-3.5 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-600/20 hover:text-white disabled:opacity-50"
             >
-              <UploadCloud size={15} className="text-purple-400" />
+              <UploadCloud size={15} className="text-emerald-400" />
               <span>Upload to ImageBB</span>
             </button>
           </div>
