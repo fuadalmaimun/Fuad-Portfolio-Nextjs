@@ -67,6 +67,9 @@ export default function AdminDashboardPage() {
 
   // Modal / Editing states
   const [editingProject, setEditingProject] = useState<any>(null);
+  const [confirmDelete, setConfirmDelete] = useState<any>(null);
+  const [deleting, setDeleting] = useState(false);
+  const askDelete = (label: string, action: () => Promise<void>) => setConfirmDelete({ label, action });
   const [editingSkill, setEditingSkill] = useState<any>(null);
   const [editingExperience, setEditingExperience] = useState<any>(null);
   const [editingEducation, setEditingEducation] = useState<any>(null);
@@ -586,6 +589,21 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
+      {/* Delete confirmation dialog */}
+      {confirmDelete && (
+        <div onClick={() => !deleting && setConfirmDelete(null)} className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-3xl border border-red-500/30 bg-[#04120a] p-6 text-center shadow-2xl">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-500/15 text-red-400"><Trash2 size={24} /></span>
+            <h3 className="mt-4 text-lg font-bold text-white">Delete korte chao?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-gray-300">{confirmDelete.label} delete hoye jabe. Eta ar ferot ana jabe na.</p>
+            <div className="mt-6 flex gap-3">
+              <button type="button" disabled={deleting} onClick={() => setConfirmDelete(null)} className="flex-1 rounded-full border border-white/15 bg-white/[0.05] px-4 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/10 disabled:opacity-50">Cancel</button>
+              <button type="button" disabled={deleting} onClick={async () => { setDeleting(true); try { await confirmDelete.action(); } finally { setDeleting(false); setConfirmDelete(null); } }} className="flex-1 rounded-full bg-red-500 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-50">{deleting ? "Deleting..." : "Ha, Delete koro"}</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Layout */}
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 md:flex-row">
         {/* Navigation Sidebar */}
@@ -1096,7 +1114,7 @@ export default function AdminDashboardPage() {
                         <Edit size={14} />
                       </button>
                       <button
-                        onClick={() => deleteProject(proj.id)}
+                        onClick={() => askDelete(`"${proj.title}" project`, () => deleteProject(proj.id))}
                         className="rounded-xl border border-red-500/30 bg-red-500/10 p-2 text-red-400 hover:text-white hover:bg-red-500"
                         title="Delete Project"
                       >
@@ -1332,7 +1350,7 @@ export default function AdminDashboardPage() {
                         <Edit size={14} />
                       </button>
                       <button
-                        onClick={() => deleteSkill(skill.id || skill._id)}
+                        onClick={() => askDelete(`"${skill.name}" skill`, () => deleteSkill(skill.id || skill._id))}
                         className="p-1.5 text-red-400 hover:text-red-300"
                       >
                         <Trash2 size={14} />
@@ -1464,7 +1482,7 @@ export default function AdminDashboardPage() {
                       <button onClick={() => setEditingExperience({ ...exp })} className="p-1.5 text-emerald-300">
                         <Edit size={14} />
                       </button>
-                      <button onClick={() => deleteExperience(exp.id)} className="p-1.5 text-red-400">
+                      <button onClick={() => askDelete(`"${exp.title}" experience`, () => deleteExperience(exp.id))} className="p-1.5 text-red-400">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -1569,7 +1587,7 @@ export default function AdminDashboardPage() {
                       <button onClick={() => setEditingEducation({ ...edu })} className="p-1.5 text-emerald-300">
                         <Edit size={14} />
                       </button>
-                      <button onClick={() => deleteEducation(edu.id)} className="p-1.5 text-red-400">
+                      <button onClick={() => askDelete(`"${edu.title || edu.degree || "Education"}"`, () => deleteEducation(edu.id))} className="p-1.5 text-red-400">
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -1677,7 +1695,7 @@ export default function AdminDashboardPage() {
                         <button onClick={() => setEditingService({ ...srv })} className="p-1 text-emerald-300">
                           <Edit size={14} />
                         </button>
-                        <button onClick={() => deleteService(srv.id)} className="p-1 text-red-400">
+                        <button onClick={() => askDelete(`"${srv.title}" service`, () => deleteService(srv.id))} className="p-1 text-red-400">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -1771,7 +1789,7 @@ export default function AdminDashboardPage() {
                         <button onClick={() => setEditingTestimonial({ ...testi })} className="p-1 text-emerald-300">
                           <Edit size={14} />
                         </button>
-                        <button onClick={() => deleteTestimonial(testi.id)} className="p-1 text-red-400">
+                        <button onClick={() => askDelete(`"${testi.name}" testimonial`, () => deleteTestimonial(testi.id))} className="p-1 text-red-400">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -1915,7 +1933,7 @@ export default function AdminDashboardPage() {
                           <Check size={14} className={msg.isRead ? "text-emerald-400" : ""} />
                         </button>
                         <button
-                          onClick={() => deleteMessage(msg.id)}
+                          onClick={() => askDelete("this message", () => deleteMessage(msg.id))}
                           className="rounded-xl border border-red-500/30 p-1.5 text-red-400 hover:bg-red-500 hover:text-white"
                           title="Delete message"
                         >
@@ -1961,7 +1979,7 @@ export default function AdminDashboardPage() {
                         <Mail size={14} /> Reply via Email
                       </a>
                       <button
-                        onClick={() => deleteMessage(viewingMessage.id)}
+                        onClick={() => askDelete("this message", async () => { await deleteMessage(viewingMessage.id); setViewingMessage(null); })}
                         className="rounded-xl border border-red-500/30 px-4 py-2 text-xs text-red-400 hover:bg-red-500 hover:text-white"
                       >
                         Delete Message
