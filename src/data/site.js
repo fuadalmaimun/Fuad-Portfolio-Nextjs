@@ -13,6 +13,7 @@ export const SITE = {
 export const SOCIALS = {
   github: "https://github.com/fuadalmaimun",
   linkedin: "https://www.linkedin.com/in/fuad-al-maimun",
+  instagram: "https://www.instagram.com/fuadalmaimun/",
   whatsapp:
     "https://api.whatsapp.com/send/?phone=%2B8801300725948&text&type=phone_number&app_absent=0",
   facebook: "https://www.facebook.com/fuadalmaimun1",
