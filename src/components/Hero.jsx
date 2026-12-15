@@ -129,18 +129,18 @@ const Hero = ({ initialProfile = null }) => {
               src={TREE_SRC}
               alt=""
               aria-hidden="true"
-              width={248}
-              height={364}
-              className="hero-tree float-soft absolute bottom-[15%] right-0 z-10 w-24 sm:w-32 lg:bottom-[17%] lg:right-[1%] lg:w-36"
+              width={424}
+              height={388}
+              className="hero-tree float-soft absolute bottom-[16%] right-0 z-10 w-32 sm:w-40 lg:bottom-[18%] lg:right-[1%] lg:w-48"
             />
 
             <img
               src={ROCK_SRC}
               alt=""
               aria-hidden="true"
-              width={766}
-              height={156}
-              className="hero-rock absolute bottom-0 left-1/2 z-20 w-[135%] max-w-none -translate-x-1/2 lg:w-[150%]"
+              width={740}
+              height={126}
+              className="hero-rock absolute -bottom-2 left-1/2 z-20 w-[150%] max-w-none -translate-x-1/2 lg:w-[165%]"
             />
 
             <a

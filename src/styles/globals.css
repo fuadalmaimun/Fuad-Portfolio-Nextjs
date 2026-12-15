@@ -766,21 +766,9 @@ body {
 .social-ring, .social-ring:visited, .social-ring:active { color: #e7f2ea; }
 .social-ring:hover { color: #57f287; }
 
-/* Feather the bonsai/rock cut-outs so no rectangular edges show on black. */
-.hero-tree {
-  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 97%);
-  mask-image: radial-gradient(ellipse 74% 74% at 50% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 97%);
-}
-.hero-rock {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to top, #000 58%, rgba(0,0,0,0.6) 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to top, #000 58%, rgba(0,0,0,0.6) 82%, transparent 100%);
-  mask-composite: intersect;
-}
+/* Bonsai/rock edge feathering is baked into the asset alpha (all edges fade
+   to fully transparent), so no CSS mask is needed — masks left a visible
+   straight cut-out edge on the right/bottom. */
 
 /* Project loading skeletons (shown until CMS data arrives). */
 @keyframes project-skeleton-shimmer {
