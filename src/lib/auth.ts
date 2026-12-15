@@ -29,14 +29,13 @@ declare global {
 }
 
 let client: MongoClient;
-if (process.env.NODE_ENV === "development") {
-  if (!global._mongoClientPromise) {
-    global._mongoClientPromise = new MongoClient(uri);
-  }
-  client = global._mongoClientPromise;
-} else {
-  client = new MongoClient(uri);
+if (!global._mongoClientPromise) {
+  global._mongoClientPromise = new MongoClient(uri, {
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 10000,
+  });
 }
+client = global._mongoClientPromise;
 
 const db = client.db(dbName);
 
