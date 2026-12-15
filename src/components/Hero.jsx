@@ -106,7 +106,7 @@ const Hero = ({ initialProfile = null }) => {
               <ellipse cx="200" cy="200" rx="196" ry="150" transform="rotate(-24 200 200)" stroke="currentColor" strokeWidth="1.4" />
             </svg>
 
-            <p className="font-hand absolute right-1 top-[24%] z-20 -rotate-6 text-[26px] leading-tight text-zinc-100 sm:right-4 sm:text-[32px] lg:top-[27%]">
+            <p className="font-hand absolute right-1 top-[24%] max-w-[46vw] z-20 -rotate-6 text-[26px] leading-tight text-zinc-100 sm:right-4 sm:text-[32px] lg:top-[27%]">
               Build. Innovate.
               <span className="block pl-8">Grow.</span>
               <span className="mt-1 block h-[2px] w-24 rotate-[-4deg] rounded bg-[#2ee66b]/80" aria-hidden="true" />
@@ -131,7 +131,7 @@ const Hero = ({ initialProfile = null }) => {
               aria-hidden="true"
               width={248}
               height={364}
-              className="float-soft absolute bottom-[15%] right-0 z-10 w-24 sm:w-32 lg:bottom-[17%] lg:right-[1%] lg:w-36"
+              className="hero-tree float-soft absolute bottom-[15%] right-0 z-10 w-24 sm:w-32 lg:bottom-[17%] lg:right-[1%] lg:w-36"
             />
 
             <img
@@ -140,7 +140,7 @@ const Hero = ({ initialProfile = null }) => {
               aria-hidden="true"
               width={766}
               height={156}
-              className="absolute bottom-0 left-1/2 z-20 w-[135%] max-w-none -translate-x-1/2 lg:w-[150%]"
+              className="hero-rock absolute bottom-0 left-1/2 z-20 w-[135%] max-w-none -translate-x-1/2 lg:w-[150%]"
             />
 
             <a

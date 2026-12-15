@@ -751,3 +751,47 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn-neon:hover, .btn-ghost:hover, .btn-outline-green:hover, .social-ring:hover { transform: none; }
 }
+
+/* ===== Polish fixes (Dec 2026) ===== */
+/* Keep button/link colors in the neon palette in every state — the legacy
+   global `a:hover` purple must not leak into the redesign. */
+.btn-outline-green,
+.btn-outline-green:visited,
+.btn-outline-green:active,
+.btn-outline-green:focus { color: #eafff1; }
+.btn-outline-green:hover { color: #57f287; }
+.btn-neon, .btn-neon:visited, .btn-neon:hover, .btn-neon:active { color: #04140a; }
+.btn-ghost, .btn-ghost:visited, .btn-ghost:active { color: #f4f7f5; }
+.btn-ghost:hover { color: #57f287; }
+.social-ring, .social-ring:visited, .social-ring:active { color: #e7f2ea; }
+.social-ring:hover { color: #57f287; }
+
+/* Feather the bonsai/rock cut-outs so no rectangular edges show on black. */
+.hero-tree {
+  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 97%);
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 97%);
+}
+.hero-rock {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, #000 58%, rgba(0,0,0,0.6) 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to top, #000 58%, rgba(0,0,0,0.6) 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Project loading skeletons (shown until CMS data arrives). */
+@keyframes project-skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.project-skeleton {
+  background: linear-gradient(100deg, rgba(255,255,255,0.045) 40%, rgba(87,242,135,0.13) 50%, rgba(255,255,255,0.045) 60%);
+  background-size: 200% 100%;
+  animation: project-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-skeleton { animation: none; }
+}

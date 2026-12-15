@@ -8,11 +8,11 @@ import {
   SiGithub,
   SiMongodb,
   SiNextdotjs,
-  SiNodedotjs,
   SiReact,
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
+import { FaNodeJs } from "react-icons/fa";
 import { SHOWCASE_SKILLS } from "../data/showcase-skills";
 
 const VsCodeIcon = ({ size = 30 }) => (
@@ -26,7 +26,7 @@ const WANTED = [
   { name: "Next.js", match: ["next.js", "next"], Icon: SiNextdotjs, color: "#ffffff" },
   { name: "TypeScript", match: ["typescript"], Icon: SiTypescript, color: "#3b9be0" },
   { name: "Tailwind CSS", match: ["tailwind css", "tailwind"], Icon: SiTailwindcss, color: "#38bdf8" },
-  { name: "Node.js", match: ["node.js", "node"], Icon: SiNodedotjs, color: "#6cc24a" },
+  { name: "Node.js", match: ["node.js", "node"], Icon: FaNodeJs, color: "#6cc24a" },
   { name: "Express", match: ["express", "express.js"], Icon: SiExpress, color: "#e5e7eb" },
   { name: "MongoDB", match: ["mongodb", "mongo"], Icon: SiMongodb, color: "#47a248" },
   { name: "Git", match: ["git", "git & github"], Icon: SiGit, color: "#f05032" },
@@ -90,16 +90,16 @@ export default function SkillsShowcase() {
               A toolkit of modern technologies I use to bring ideas to life.
             </p>
           </div>
-          <ul className="grid grid-cols-5 gap-x-2 gap-y-7" aria-label="Technologies">
+          <ul className="grid grid-cols-5 gap-x-1 gap-y-7 sm:gap-x-2" aria-label="Technologies">
             {visible.map(({ name, Icon, color }) => (
               <li
                 key={name}
-                className="group flex flex-col items-center gap-2.5 text-center"
+                className="group flex min-w-0 flex-col items-center gap-2.5 text-center"
               >
                 <span className="transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-110">
                   <Icon size={32} color={color} aria-hidden="true" />
                 </span>
-                <span className="text-[11px] font-medium leading-tight text-zinc-300 sm:text-xs">
+                <span className="max-w-full break-words text-[11px] font-medium leading-tight text-zinc-300 sm:text-xs">
                   {name}
                 </span>
               </li>

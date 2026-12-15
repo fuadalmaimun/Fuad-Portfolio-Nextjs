@@ -64,7 +64,7 @@ export const Footer = () => {
               Full Stack Developer — React, Next.js &amp; Node.js
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             {links.map(({ label, href, Icon, lucide }) => (
               <a
                 key={label}

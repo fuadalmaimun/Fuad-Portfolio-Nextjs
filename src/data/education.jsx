@@ -38,7 +38,7 @@ export const educationData = [
   },
   {
     id: 3,
-    degree: "Full Stack Web Development Bootcamp",
+    degree: "AI-Driven Full Stack Web Development Bootcamp",
     institution: "Programming Hero",
     period: "2026",
     type: "Professional Training",

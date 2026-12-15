@@ -62,7 +62,7 @@ const About = () => {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/10" aria-hidden="true" />
             </div>
-            <span className="absolute -right-4 bottom-10 z-20 -rotate-6 rounded-xl bg-[#2ee66b] px-4 py-2.5 text-center text-[15px] font-extrabold leading-tight text-[#04140a] shadow-[0_16px_36px_-10px_rgba(46,230,107,0.8)] sm:-right-8">
+            <span className="absolute -right-2 bottom-10 z-20 -rotate-6 rounded-xl bg-[#2ee66b] px-4 py-2.5 text-center text-[15px] font-extrabold leading-tight text-[#04140a] shadow-[0_16px_36px_-10px_rgba(46,230,107,0.8)] sm:-right-8">
               Full Stack
               <span className="block">Developer</span>
             </span>

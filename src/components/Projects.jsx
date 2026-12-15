@@ -13,24 +13,37 @@ export const Projects = ({
   limit = null,
   showAllProjectsButton = false,
 }) => {
+  // Start with skeletons (not the static fallback) so visitors never see
+  // fallback projects flash before the CMS data swaps in. The fallback is
+  // only used if the CMS fetch fails, is empty, or times out.
   const [projectsList, setProjectsList] = useState(() =>
-    sortProjectsByDisplayOrder(initialProjects || projectsData)
+    initialProjects ? sortProjectsByDisplayOrder(initialProjects) : null
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!initialProjects) {
-      fetch("/api/public/projects")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((res) => {
-          if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
-            setProjectsList(sortProjectsByDisplayOrder(res.data));
-          }
-        })
-        .catch(() => {});
-    }
+    if (initialProjects) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    fetch("/api/public/projects", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          setProjectsList(sortProjectsByDisplayOrder(res.data));
+        } else {
+          setProjectsList(sortProjectsByDisplayOrder(projectsData));
+        }
+      })
+      .catch(() => {
+        setProjectsList(sortProjectsByDisplayOrder(projectsData));
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [initialProjects]);
 
   useEffect(() => {
@@ -49,8 +62,41 @@ export const Projects = ({
     return () => observer.disconnect();
   }, []);
 
-  const visibleProjects = limit ? projectsList.slice(0, limit) : projectsList;
+  const isLoading = projectsList === null;
+  const visibleProjects = isLoading
+    ? []
+    : limit
+      ? projectsList.slice(0, limit)
+      : projectsList;
   const isHome = Boolean(limit);
+  const skeletonCount = limit || 6;
+
+  const skeletonCards = (
+    <>
+      <span className="sr-only" role="status">
+        Loading projects…
+      </span>
+      {Array.from({ length: skeletonCount }).map((_, i) => (
+        <div
+          key={`skeleton-${i}`}
+          aria-hidden="true"
+          className="overflow-hidden rounded-[22px] border border-white/10 bg-[#07130c]"
+        >
+          <div className="project-skeleton aspect-[16/10]" />
+          <div className="space-y-3 px-5 pb-6 pt-5">
+            <div className="project-skeleton h-5 w-2/3 rounded-full" />
+            <div className="project-skeleton h-3.5 w-1/2 rounded-full" />
+            <div className="flex gap-1.5 pt-1">
+              <div className="project-skeleton h-6 w-16 rounded-full" />
+              <div className="project-skeleton h-6 w-20 rounded-full" />
+              <div className="project-skeleton h-6 w-14 rounded-full" />
+            </div>
+            <div className="project-skeleton mt-2 h-4 w-3/4 rounded-full" />
+          </div>
+        </div>
+      ))}
+    </>
+  );
 
   const heading = (
     <div className={isHome ? "" : "max-w-2xl"}>
@@ -81,7 +127,11 @@ export const Projects = ({
         {isHome ? (
           <div className="relative grid items-center gap-10 xl:grid-cols-[320px_1fr]">
             {heading}
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div
+              className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+              aria-busy={isLoading || undefined}
+            >
+              {isLoading && skeletonCards}
               {visibleProjects.map((project, index) => (
                 <ProjectCard
                   key={project.id || index}
@@ -98,7 +148,11 @@ export const Projects = ({
         ) : (
           <div className="relative">
             {heading}
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div
+              className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+              aria-busy={isLoading || undefined}
+            >
+              {isLoading && skeletonCards}
               {visibleProjects.map((project, index) => (
                 <ProjectCard
                   key={project.id || index}

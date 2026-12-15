@@ -4,6 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { Award, BookOpen, Calendar, CheckCircle2, GraduationCap, MapPin } from "lucide-react";
 import { educationData } from "../data/education";
 
+// CMS copy may store "Ai-Driven"; display the correct "AI-Driven" casing
+// without editing the database.
+const displayText = (value) =>
+  typeof value === "string" ? value.replace(/\bAi-/g, "AI-") : value;
+
 const Education = ({ initialEducation = null }) => {
   const [eduList, setEduList] = useState(initialEducation || educationData);
   const ref = useRef(null);
@@ -76,7 +81,7 @@ const Education = ({ initialEducation = null }) => {
                             </p>
                           )}
                           <h3 className="font-display mt-1 text-[22px] font-bold leading-snug text-white sm:text-2xl">
-                            {item.degree}
+                            {displayText(item.degree)}
                           </h3>
                           <p className="mt-1 text-sm font-medium text-zinc-300">{item.institution}</p>
                           {item.grade && (
@@ -98,7 +103,7 @@ const Education = ({ initialEducation = null }) => {
                       </div>
                     </div>
                     {item.description && (
-                      <p className="mt-5 text-sm leading-7 text-zinc-300">{item.description}</p>
+                      <p className="mt-5 text-sm leading-7 text-zinc-300">{displayText(item.description)}</p>
                     )}
                     {item.skills?.length > 0 && (
                       <div className="mt-5">
