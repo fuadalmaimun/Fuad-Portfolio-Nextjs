@@ -3,7 +3,7 @@ import "../src/styles/globals.css";
 
 const SITE_URL = "https://fuad-al-maimun.vercel.app";
 const DESCRIPTION =
-  "Fuad Al Maimun is a Full Stack Developer from Dhaka, Bangladesh building modern web applications with React, Next.js, TypeScript, Node.js, Express and MongoDB. Explore Fuad Portfolio projects: PizzaHub, ParcelPro, StyleNest and HireLoop.";
+  "Fuad Al Maimun is a Full Stack Developer from Dhaka, Bangladesh building modern web applications with React, Next.js, TypeScript, Node.js, Express and MongoDB. Explore Fuad Portfolio projects: PizzaHub, ParcelPro, ClothKn and HireLoop.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +30,7 @@ export const metadata = {
     "Web Developer Bangladesh",
     "PizzaHub",
     "ParcelPro",
-    "StyleNest",
+    "ClothKn",
     "HireLoop",
   ],
 

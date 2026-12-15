@@ -39,6 +39,7 @@ import ImageUploadField from "@/components/admin/ImageUploadField";
 import { sortProjectsByDisplayOrder } from "@/lib/project-sorting";
 import { SHOWCASE_SKILLS } from "@/data/showcase-skills";
 import { ADMIN_PORTRAIT_SRC } from "@/data/admin-assets";
+import BrandText from "@/components/BrandText";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -734,7 +735,7 @@ export default function AdminDashboardPage() {
                     {projects.slice(0, 2).map((proj: any) => (
                       <div key={proj.id || proj._id} className="flex gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-[#2ee66b]"><Edit size={15} /></span>
-                        <div className="min-w-0"><p className="text-sm font-semibold text-white">Project Published</p><p className="truncate text-xs text-gray-400">{proj.title}</p></div>
+                        <div className="min-w-0"><p className="text-sm font-semibold text-white">Project Published</p><p className="truncate text-xs text-gray-400"><BrandText text={proj.title} /></p></div>
                       </div>
                     ))}
                     {!messages.length && !projects.length && <p className="text-sm text-gray-400">No activity yet.</p>}
@@ -759,7 +760,7 @@ export default function AdminDashboardPage() {
                     <div key={proj.id || proj._id} className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
                       {proj.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={proj.image} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" /> : <span className="flex h-11 w-16 shrink-0 items-center justify-center rounded-lg bg-emerald-950 text-[#2ee66b]"><Briefcase size={17} /></span>}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-bold text-white">{proj.title}</p>
+                        <p className="truncate text-sm font-bold text-white"><BrandText text={proj.title} /></p>
                         <p className="truncate text-xs text-gray-400">{proj.category}</p>
                       </div>
                       <div className="hidden gap-1.5 lg:flex">
@@ -1085,8 +1086,8 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <span className="text-[10px] uppercase tracking-wider text-emerald-400">{proj.category}</span>
-                        <h3 className="break-words text-sm font-bold text-white sm:text-base">{proj.title}</h3>
-                        <p className="text-xs text-gray-400 line-clamp-1">{proj.description}</p>
+                        <h3 className="break-words text-sm font-bold text-white sm:text-base"><BrandText text={proj.title} /></h3>
+                        <p className="text-xs text-gray-400 line-clamp-1"><BrandText text={proj.description} /></p>
                       </div>
                     </div>
 

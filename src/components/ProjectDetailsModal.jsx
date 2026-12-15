@@ -1,5 +1,6 @@
 "use client";
 
+import BrandText from "./BrandText";
 import React, { useEffect, useState } from "react";
 import {
   X,
@@ -128,7 +129,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                 id="modal-project-title"
                 className="text-base sm:text-xl font-bold text-white line-clamp-1"
               >
-                {project.title}
+                <BrandText text={project.title} />
               </h2>
             </div>
           </div>
@@ -155,7 +156,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose }) {
                 />
               ) : (
                 <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-950 to-[#0e071e]">
-                  <span className="text-2xl font-bold text-emerald-300">{project.title}</span>
+                  <span className="text-2xl font-bold text-emerald-300"><BrandText text={project.title} /></span>
                 </div>
               )}
             </div>

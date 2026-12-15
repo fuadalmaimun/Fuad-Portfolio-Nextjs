@@ -1,5 +1,6 @@
 "use client";
 
+import BrandText from "./BrandText";
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -110,7 +111,7 @@ export default function ProjectCaseStudyView({ project }) {
                 {project.category || "Case Study"}
               </span>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-                {project.title}
+                <BrandText text={project.title} />
               </h1>
             </div>
           </div>
@@ -167,7 +168,7 @@ export default function ProjectCaseStudyView({ project }) {
             ) : (
               <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-950 to-[#0e071e]">
                 <span className="text-3xl font-bold text-emerald-300">
-                  {project.title}
+                  <BrandText text={project.title} />
                 </span>
               </div>
             )}

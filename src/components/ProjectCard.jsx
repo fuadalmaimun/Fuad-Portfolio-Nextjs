@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import BrandText from "./BrandText";
 
 export default function ProjectCard({ project, index = 0, onViewDetails }) {
   const githubUrl = project.githubUrl || project.githubLink;
@@ -34,7 +35,7 @@ export default function ProjectCard({ project, index = 0, onViewDetails }) {
             />
           ) : (
             <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_50%_35%,rgba(46,230,107,0.28),transparent_65%)] px-6 text-center">
-              <span className="font-display text-2xl font-bold text-emerald-200">{title}</span>
+              <span className="font-display text-2xl font-bold text-emerald-200"><BrandText text={title} /></span>
             </div>
           )}
         </div>
@@ -49,7 +50,7 @@ export default function ProjectCard({ project, index = 0, onViewDetails }) {
           <div className="min-w-0">
             <h3 className="truncate text-[19px] font-bold tracking-tight text-white">
               <Link href={`/projects/${project.id}`} className="transition-colors hover:text-[#57f287]">
-                {title}
+                <BrandText text={title} />
               </Link>
             </h3>
             <p className="mt-0.5 truncate text-[13px] text-zinc-400">{subtitle}</p>

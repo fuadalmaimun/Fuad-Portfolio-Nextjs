@@ -35,7 +35,7 @@ export default function JsonLd() {
         ],
         jobTitle: "Full Stack Developer",
         description:
-          "Fuad Al Maimun is a Full Stack Developer from Dhaka, Bangladesh building web applications with React, Next.js, TypeScript, Node.js, Express and MongoDB. Projects include PizzaHub, ParcelPro, StyleNest and HireLoop.",
+          "Fuad Al Maimun is a Full Stack Developer from Dhaka, Bangladesh building web applications with React, Next.js, TypeScript, Node.js, Express and MongoDB. Projects include PizzaHub, ParcelPro, ClothKn and HireLoop.",
         email: "mailto:fuadmaymun0@gmail.com",
         address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
         knowsAbout: ["React","Next.js","TypeScript","JavaScript","Node.js","Express.js","MongoDB","Tailwind CSS","REST APIs","Full Stack Web Development"],
