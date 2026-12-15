@@ -129,7 +129,7 @@ export default function ResumePreview() {
               <X size={20} aria-hidden="true" />
             </button>
 
-            <div className="relative z-10 grid max-h-[92dvh] grid-cols-1 overflow-y-auto lg:grid-cols-[0.92fr_1.08fr] lg:overflow-visible">
+            <div className="relative z-10 grid max-h-[92dvh] grid-cols-1 overflow-y-auto lg:grid-cols-[0.92fr_1.08fr]">
               {/* Left copy */}
               <div className="flex flex-col justify-center px-6 pb-2 pt-8 sm:px-10 lg:py-12 lg:pr-4">
                 <p className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-100">
